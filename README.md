@@ -1,39 +1,44 @@
-# Mutasim Al-Mualimi's Portfolio
+# almualimi.com
 
-Welcome to my personal portfolio repository! This repository showcases a collection of my projects, skills, and experiences in software development. I used Appwrite to handle the content for this portfolio.
+Personal portfolio of **Mutasim Al-Mualimi** — Senior Full-Stack Software Engineer & AWS Certified Solutions Architect.
 
-![Portfolio Banner](link-to-your-banner-image.png)
+Every page is statically generated at build time. There is no CMS and no database: all content lives in typed TypeScript files and ships as static HTML.
 
-## About Me 👨‍💻
+## Stack
 
-I am a passionate and results-oriented software engineer with a strong background in building robust and scalable applications. I enjoy tackling challenging problems and continuously learning new technologies.
+- **Next.js 15** (App Router, SSG, `generateStaticParams`) + **React 19**
+- **TypeScript** (strict) and **Tailwind CSS v4** with semantic design tokens
+- **next-themes** for light / dark / system themes
+- CSS-only motion (staggered entrances, scroll reveal, marquee) that respects `prefers-reduced-motion`
+- Contact form via a Server Action → EmailJS REST API, validated with **zod**, with a honeypot
 
-## Projects
+## Editing content
 
-Here are some of the projects featured in this portfolio:
+| What                       | File                         |
+| -------------------------- | ---------------------------- |
+| Name, intro, socials, stats | `src/content/site.ts`        |
+| Experience, education, certs | `src/content/experience.ts` |
+| Projects & side projects   | `src/content/projects.ts`    |
+| Capabilities & skills      | `src/content/skills.ts`      |
+| FAQs                       | `src/content/faqs.ts`        |
+| Testimonials               | `src/content/testimonials.ts` |
 
-- **Project 1:** ![Project 1 Icon](link-to-project1-icon.png) [Brief description of Project 1]
-- **Project 2:** ![Project 2 Icon](link-to-project2-icon.png) [Brief description of Project 2]
-- **Project 3:** ![Project 3 Icon](link-to-project3-icon.png) [Brief description of Project 3]
+Project covers are either a real screenshot (`public/images/projects/*`), a code snippet, or a branded mark — set via the `cover` field. The résumé link comes from `NEXT_PUBLIC_RESUME_URL` (see `.env.example`).
 
-You can find more details about each project in their respective directories within this repository.
+Testimonial photos are picked up automatically at build time from `public/images/testimonials/<slug>.(jpg|png|webp)`; initials are shown until a photo exists.
 
-## Skills 🛠️
+## Development
 
-My technical skills include:
+```bash
+pnpm install
+cp .env.example .env.local   # EmailJS keys for the contact form
+pnpm dev
+```
 
-- **Programming Languages:** JavaScript, TypeScript, Python, Java
-- **Frameworks & Libraries:** React, Node.js, Express.js, Django, Spring Boot
-- **Databases:** PostgreSQL, MongoDB, MySQL
-- **Tools & Technologies:** Docker, Git, AWS, Appwrite, RESTful APIs
+```bash
+pnpm typecheck && pnpm lint && pnpm build
+```
 
-## Contact
+## SEO
 
-🤝
-Feel free to reach out to me through the following channels:
-
-- **Email:** 📧 [Your Email Address]
-- **LinkedIn:** 🔗 [Your LinkedIn Profile URL]
-- **GitHub:** 🐙 [Your GitHub Profile URL]
-
-Thank you for visiting my portfolio!
+Per-page metadata and canonicals, a generated Open Graph image (`src/app/opengraph-image.tsx`), `sitemap.xml`, `robots.txt` and `Person` JSON-LD.

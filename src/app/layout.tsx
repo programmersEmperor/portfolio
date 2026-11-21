@@ -1,67 +1,88 @@
-import type { Metadata } from "next";
-import { Titillium_Web, Questrial } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { JsonLd } from "@/components/json-ld";
+import { site } from "@/content/site";
+import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";
-import { ThemeProvider } from "@/providers/ThemeProvider";
-import MobileNavBar from "@/components/MobileNavBar";
-import { HeroHeader } from "@/components/hero-header";
-import { Lenis } from "lenis/react";
-import { TailwindIndicator } from "@/components/TailwindIndicator";
-import RightsReservedSection from "@/components/RightsReservedSection";
 
-const work_sans = Titillium_Web({
-  weight: ["200", "300", "400", "600", "700", "900"],
-  style: ["normal"],
+/*
+ * Font loading strategy (self-hosted by next/font, preloaded, no third-party requests):
+ * - Geist carries all copy → `swap`: text renders immediately and the brand font always shows.
+ * - Mono and serif are small accents → `optional`: if they miss the ~100ms window they're skipped for
+ *   that view (cached for the next) instead of causing a visible re-render.
+ * next/font size-adjusts every fallback, so neither strategy causes layout shift.
+ */
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "optional" });
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-work-sans",
-});
-const dm_sans = Questrial({
-  weight: ["400"],
-  style: ["normal"],
-  subsets: ["latin"],
-  variable: "--font-sans",
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
+  display: "optional",
 });
 
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
+const title = `${site.name} — ${site.role}`;
 
 export const metadata: Metadata = {
-  title: "Mutasim Al-Mualimi | Senior Full-Stack Software Engineer",
-  description: "Please click the link and check out my portfolio",
-  metadataBase: new URL("https://almualimi.com/"), // <--- ADD THIS LINE
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s · ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
+  alternates: { canonical: "/" },
   openGraph: {
-    images: ["og.png"],
+    type: "profile",
+    url: "/",
+    siteName: site.name,
+    title,
+    description: site.description,
+    locale: "en_US",
+    firstName: "Mutasim",
+    lastName: "Al-Mualimi",
   },
-  twitter: {
-    card: "summary_large_image",
-    site: "almualimi.com",
-    title: "Mutasim Al-Mualimi | Senior Full-Stack Software Engineer",
-    description: "Please click the link and check out my portfolio",
-    images: ["og.png"],
+  twitter: { card: "summary_large_image", title, description: site.description },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f9fafb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1015" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <Lenis root>
-        <body
-          className={` ${work_sans.variable} ${dm_sans.variable}   antialiased`}
-        >
-          <ThemeProvider attribute={"class"} defaultTheme={"light"}>
-            <HeroHeader />
+    <html
+      lang="en"
+      dir="ltr"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col">
+        <JsonLd data={siteGraph} />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <SiteHeader />
+          <main id="main" className="flex-1">
             {children}
-            <RightsReservedSection />
-            <MobileNavBar />
-            <TailwindIndicator />
-          </ThemeProvider>
-        </body>
-      </Lenis>
+          </main>
+          <SiteFooter />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

@@ -1,44 +1,22 @@
 {
   "name": "portfolio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@11.0.0",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@emailjs/nodejs": "^5.0.2",
-    "@gsap/react": "^2.1.2",
-    "@hookform/resolvers": "^5.0.1",
-    "@lottiefiles/dotlottie-react": "^0.13.5",
-    "@radix-ui/react-accordion": "^1.2.11",
-    "@radix-ui/react-label": "^2.1.7",
-    "@radix-ui/react-slot": "^1.2.3",
-    "@sanity/icons": "^3.7.0",
-    "@sanity/image-url": "^1.1.0",
-    "@sanity/vision": "^3.79.0",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "gsap": "^3.13.0",
-    "lenis": "^1.2.3",
-    "lottie-react": "^2.4.1",
     "lucide-react": "^0.479.0",
-    "motion": "^12.16.0",
     "next": "15.2.8",
-    "next-sanity": "^9.9.4",
     "next-themes": "^0.4.6",
-    "react-code-blocks": "^0.1.6",
+    "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-hook-form": "^7.57.0",
-    "react-is": "^19.0.0",
-    "react-social-icons": "^6.22.0",
-    "react-syntax-highlighter": "^15.6.1",
-    "react-use-measure": "^2.1.7",
-    "sanity": "^3.79.0",
-    "sonner": "^2.0.5",
-    "styled-components": "^6.1.15",
     "tailwind-merge": "^3.0.2",
     "zod": "^3.25.51"
   },
@@ -50,9 +28,14 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.2.2",
-    "react": "^19.0.0",
     "tailwindcss": "^4",
-    "tw-animate-css": "^1.3.2",
     "typescript": "^5"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 128",
+    "safari >= 16.4",
+    "ios_saf >= 16.4"
+  ]
 }

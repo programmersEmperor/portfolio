@@ -1,38 +1,31 @@
-import HeroSection from "@/components/hero-section";
-import StaticsSection from "@/components/statics-section";
-import AboutMeSection from "@/components/AboutMe";
-import ProjectsSection from "@/components/ProjectsSection";
-import SpecialitySection from "@/components/SpecialitySection";
-import TechStackSection from "@/components/tech-stack-section";
-import ContactMeSection from "@/components/ContactMeSection";
-import { PortfolioContent } from "@/data/portfolioContent";
-import { client } from "@/sanity/client";
-import { PORTFOLIO_QUERY } from "@/sanity/queries";
-import InfoSection from "@/components/InfoSection";
+import { JsonLd } from "@/components/json-ld";
+import { profilePage } from "@/lib/structured-data";
+import { site } from "@/content/site";
+import { Hero } from "@/components/sections/hero";
+import { TechMarquee } from "@/components/sections/tech-marquee";
+import { Stats } from "@/components/sections/stats";
+import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { AboutPreview } from "@/components/sections/about-preview";
+import { Expertise } from "@/components/sections/expertise";
+import { BeyondWork } from "@/components/sections/beyond-work";
+import { Certifications } from "@/components/sections/certifications";
+import { ContactCta } from "@/components/sections/contact-cta";
+import { TestimonialsPreview } from "@/components/sections/testimonials-preview";
 
-const options = { next: { revalidate: 30 } };
-export default async function Home() {
-  const portfolio = await client.fetch<PortfolioContent[]>(PORTFOLIO_QUERY, {
-    options,
-  });
-
-  const portfolioData = portfolio[0];
-
-  //console.log(portfolioData);
-
+export default function HomePage() {
   return (
     <>
-      <HeroSection content={portfolioData} />
-      <StaticsSection items={portfolioData.hero_slider} />
-      <AboutMeSection
-        title={portfolioData.about_title}
-        description={portfolioData.about_subtitle}
-      />
-      <InfoSection />
-      <ProjectsSection projects={portfolioData.projects} />
-      <SpecialitySection />
-      <TechStackSection />
-      <ContactMeSection />
+      <JsonLd data={profilePage("/", `${site.name} — ${site.role}`)} />
+      <Hero />
+      <TechMarquee />
+      <FeaturedProjects />
+      <Stats />
+      <AboutPreview />
+      <TestimonialsPreview />
+      <Expertise showSkills={false} />
+      <Certifications />
+      <BeyondWork />
+      <ContactCta />
     </>
   );
 }
