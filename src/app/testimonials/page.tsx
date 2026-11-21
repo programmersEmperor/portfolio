@@ -9,10 +9,8 @@ import { TestimonialCard } from "@/components/testimonials/testimonial-card";
 import { TestimonialSummary } from "@/components/testimonials/testimonial-summary";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SocialIcon } from "@/components/icons";
-import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
-import { Em } from "@/components/ui/section";
 
 export const metadata = pageMetadata({
   title: "Testimonials",
@@ -20,48 +18,36 @@ export const metadata = pageMetadata({
   path: "/testimonials",
 });
 
-
 export default function TestimonialsPage() {
   return (
     <>
       <JsonLd data={profilePage("/testimonials", `Testimonials for ${site.name}`)} />
 
       <PageHeader
-        eyebrow="Testimonials"
-        title={
-          <>
-            Kind words from the people I&apos;ve <Em>built</Em> with.
-          </>
-        }
+        path="/testimonials"
+        title="Kind words from the people I've built with."
         description="Every quote below is copied word for word from LinkedIn, written by managers, product leaders and engineers I've shipped with."
       >
         <TestimonialSummary />
       </PageHeader>
 
-      <section className="container-page pb-20 md:pb-28" aria-label="Testimonials">
-        {featuredTestimonial ? (
-          <Reveal>
-            <FeaturedTestimonial testimonial={featuredTestimonial} />
-          </Reveal>
-        ) : null}
+      <section aria-label="Testimonials">
+        {featuredTestimonial ? <FeaturedTestimonial testimonial={featuredTestimonial} /> : null}
 
-        {/* Masonry columns keep quotes of very different lengths from leaving gaps. */}
-        <ul className="mt-4 gap-4 md:columns-2">
+        <ul className="grid grid-cols-1 gap-px border-t border-border bg-border md:grid-cols-2">
           {otherTestimonials.map((testimonial) => (
-            <li key={testimonial.slug} className="mb-4 break-inside-avoid">
-              <Reveal>
-                <TestimonialCard testimonial={testimonial} />
-              </Reveal>
+            <li key={testimonial.slug}>
+              <TestimonialCard testimonial={testimonial} />
             </li>
           ))}
         </ul>
 
-        <Reveal className="mt-10 flex flex-col items-center gap-3 text-center">
+        <div className="gutter flex flex-col items-center gap-3 border-t border-border py-12 text-center">
           <p className="text-sm text-muted">Want to check the source?</p>
           <ButtonLink href={recommendationsUrl} variant="secondary">
             <SocialIcon platform="linkedin" /> View on LinkedIn <ArrowUpRight />
           </ButtonLink>
-        </Reveal>
+        </div>
       </section>
 
       <ContactCta />

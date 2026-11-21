@@ -1,26 +1,18 @@
 import { stats } from "@/content/site";
-import { Reveal } from "@/components/reveal";
-import { Em, Section, SectionHeading } from "@/components/ui/section";
+import { Label } from "@/components/ui/section";
+import { Section } from "@/components/ui/section";
 
 export const Stats = () => (
   <Section>
-    <SectionHeading
-      eyebrow="Impact"
-      title={
-        <>
-          Measured in <Em>outcomes,</Em> not just output.
-        </>
-      }
-      description="A few numbers from production work — fewer servers to pay for, fewer requests to serve, and teams that ship faster."
-    />
-
-    <dl className="grid overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 [&>*]:bg-surface">
+    <dl className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => (
-        <Reveal key={stat.label} className="flex flex-col gap-3 p-7 md:p-8">
-          <dt className="order-2 text-sm font-medium">{stat.label}</dt>
-          <dd className="order-1 text-5xl font-semibold tracking-tight tabular-nums">{stat.value}</dd>
-          <dd className="order-3 text-sm leading-relaxed text-muted">{stat.detail}</dd>
-        </Reveal>
+        <div key={stat.label} className="reveal flex flex-col gap-4 bg-background px-5 py-9 md:px-10 md:py-12">
+          <dt>
+            <Label>{stat.label}</Label>
+          </dt>
+          <dd className="text-5xl font-medium tracking-tighter tabular-nums md:text-6xl">{stat.value}</dd>
+          <dd className="text-sm leading-relaxed text-muted">{stat.detail}</dd>
+        </div>
       ))}
     </dl>
   </Section>

@@ -40,7 +40,7 @@ type TestimonialAvatarProps = {
 export const TestimonialAvatar = ({ testimonial, size, className }: TestimonialAvatarProps) => {
   const src = findAvatar(testimonial.slug);
   const style = { width: size, height: size } satisfies CSSProperties;
-  const ring = "shrink-0 rounded-full ring-2 ring-surface";
+  const ring = "img-outline shrink-0 rounded-full";
 
   if (src) {
     return (
@@ -62,7 +62,7 @@ export const TestimonialAvatar = ({ testimonial, size, className }: TestimonialA
       style={{
         ...style,
         fontSize: size * 0.36,
-        background: `linear-gradient(135deg, oklch(0.72 0.13 ${hue}), oklch(0.5 0.16 ${(hue + 40) % 360}))`,
+        background: `linear-gradient(135deg, oklch(0.62 0.09 ${hue}), oklch(0.4 0.1 ${(hue + 40) % 360}))`,
       }}
       className={cn(ring, "grid place-items-center font-semibold tracking-tight text-white", className)}
     >

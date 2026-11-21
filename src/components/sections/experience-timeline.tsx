@@ -1,75 +1,70 @@
 import { ArrowUpRight } from "lucide-react";
 import { experience } from "@/content/experience";
 import type { Experience } from "@/content/types";
-import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
 type ExperienceTimelineProps = {
   /** Compact mode shows only the first two highlights per role. */
   compact?: boolean;
+  className?: string;
 };
 
-export const ExperienceTimeline = ({ compact = false }: ExperienceTimelineProps) => (
-  <ol className="relative space-y-6">
+/** A changelog-style list: one hairline-separated row per employer, dates on the left. */
+export const ExperienceTimeline = ({ compact = false, className }: ExperienceTimelineProps) => (
+  <ol className={cn("divide-y divide-border", className)}>
     {experience.map((job) => (
-      <li key={job.company}>
-        <Reveal>
-          <ExperienceCard job={job} compact={compact} />
-        </Reveal>
+      <li key={job.company} className="reveal">
+        <ExperienceRow job={job} compact={compact} />
       </li>
     ))}
   </ol>
 );
 
-const ExperienceCard = ({ job, compact }: { job: Experience; compact: boolean }) => (
-  <article className="grid grid-cols-1 gap-6 rounded-3xl border border-border bg-surface p-6 md:grid-cols-[14rem_1fr] md:gap-10 md:p-8">
+const ExperienceRow = ({ job, compact }: { job: Experience; compact: boolean }) => (
+  <article className="grid grid-cols-1 gap-5 px-5 py-9 md:grid-cols-[11rem_1fr] md:gap-10 md:px-10 md:py-10">
     <header>
-      <h3 className="text-lg font-semibold tracking-tight">
+      <p className="font-mono text-xs text-subtle">{job.period}</p>
+      <h3 className="mt-3 font-medium tracking-tight">
         {job.url ? (
           <a
             href={job.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 hover:text-accent"
+            className="group inline-flex items-center gap-1 transition-colors hover:text-accent"
           >
             {job.company}
-            <ArrowUpRight className="size-4 text-subtle transition-colors group-hover:text-accent" />
+            <ArrowUpRight className="size-3.5 text-subtle transition-colors group-hover:text-accent" />
           </a>
         ) : (
           job.company
         )}
       </h3>
       <p className="mt-1 text-sm text-muted">{job.location}</p>
-      <p className="mt-3 font-mono text-xs text-subtle">{job.period}</p>
       {job.roles.length > 1 ? (
-        <p className="mt-3 inline-flex rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent">
-          {job.roles.length} roles · {job.roles.length - 1} promotions
-        </p>
+        <p className="mt-3 font-mono text-xs text-accent">{job.roles.length - 1} promotions</p>
       ) : null}
     </header>
 
-    <ol className={cn("space-y-7", job.roles.length > 1 && "border-l border-border pl-6")}>
+    <ol className={cn("space-y-8", job.roles.length > 1 && "border-l border-border pl-6")}>
       {job.roles.map((role, index) => (
         <li key={role.title} className="relative">
           {job.roles.length > 1 ? (
             <span
               aria-hidden="true"
               className={cn(
-                "absolute top-1.5 -left-[1.8rem] size-2.5 rounded-full border-2 border-surface",
+                "absolute top-[0.45rem] -left-[1.8125rem] size-2 rounded-full ring-4 ring-background",
                 index === 0 ? "bg-accent" : "bg-border-strong",
               )}
             />
           ) : null}
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <h4 className="font-medium">{role.title}</h4>
-            {job.roles.length > 1 ? (
-              <span className="font-mono text-xs text-subtle">{role.period}</span>
-            ) : null}
+            {job.roles.length > 1 ? <span className="font-mono text-xs text-subtle">{role.period}</span> : null}
           </div>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 space-y-2.5">
             {(compact ? role.highlights.slice(0, 2) : role.highlights).map((highlight) => (
-              <li key={highlight} className="relative pl-4 text-[0.9375rem] leading-relaxed text-muted">
-                <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-px w-2 bg-border-strong" />
+              <li key={highlight} className="relative pl-5 text-[0.9375rem] leading-relaxed text-muted">
+                <span aria-hidden="true" className="absolute top-[0.72em] left-0 h-px w-2.5 bg-border-strong" />
                 {highlight}
               </li>
             ))}

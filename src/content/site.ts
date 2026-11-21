@@ -125,3 +125,10 @@ export const stats: readonly Stat[] = [
     detail: "Mentored a team to ship a new API platform end to end.",
   },
 ];
+
+/** Before/after figures from past roles (see content/experience.ts), drawn as bars in the hero panel. */
+export const impactBars = [
+  { label: "Operating cost", change: "−45%", after: 55 },
+  { label: "Deployment time", change: "−22%", after: 78 },
+  { label: "Page load time", change: "−21%", after: 79 },
+] as const;

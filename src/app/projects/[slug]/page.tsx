@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Code2, Globe, Package } from "lucide-react";
+import { ArrowLeft, ArrowRight, Code2, Globe, Package } from "lucide-react";
 import { getProject, projects } from "@/content/projects";
 import type { ProjectLinkKind } from "@/content/types";
 import { ProjectCover } from "@/components/projects/project-cover";
@@ -11,7 +11,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { PERSON_ID, breadcrumbs } from "@/lib/structured-data";
 import { ContactCta } from "@/components/sections/contact-cta";
-import { Reveal } from "@/components/reveal";
+import { Label } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 
 type Params = { slug: string };
@@ -72,23 +72,31 @@ export default async function ProjectPage({ params }: PageProps) {
           { name: project.name, path: `/projects/${project.slug}` },
         ])}
       />
-      <article className="container-page pt-10 md:pt-16">
-        <Link
-          href="/projects"
-          className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" /> All projects
-        </Link>
+      <article>
+        <div className="gutter pt-8 pb-8 md:pt-10">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" /> All projects
+          </Link>
+        </div>
 
-        <header className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <header className="gutter relative grid grid-cols-1 gap-8 border-t border-border pt-12 pb-12 lg:grid-cols-[1.4fr_1fr] lg:items-end md:pt-16 md:pb-16">
           <div>
-            <p className="stagger font-mono text-xs tracking-[0.14em] text-accent uppercase">
+            <Label className="stagger text-accent">
               {project.category} · {project.year}
-            </p>
-            <h1 className="rise mt-4 text-4xl font-semibold tracking-[-0.035em] md:text-6xl" style={{ "--i": 1 } as CSSProperties}>
+            </Label>
+            <h1
+              className="rise text-gradient mt-4 pb-1 text-4xl font-medium tracking-tight md:text-6xl"
+              style={{ "--i": 1 } as CSSProperties}
+            >
               {project.name}
             </h1>
-            <p className="rise mt-5 max-w-2xl text-lg leading-relaxed text-muted" style={{ "--i": 2 } as CSSProperties}>
+            <p
+              className="rise mt-5 max-w-2xl text-lg leading-relaxed text-muted"
+              style={{ "--i": 2 } as CSSProperties}
+            >
               {project.summary}
             </p>
           </div>
@@ -105,87 +113,69 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </header>
 
-        <div className="rise mt-12" style={{ "--i": 3 } as CSSProperties}>
-          <ProjectCover
-            project={project}
-            priority
-            sizes="(min-width: 1152px) 1088px, 100vw"
-            className="rounded-3xl border border-border"
-          />
-        </div>
+        <ProjectCover
+          project={project}
+          priority
+          sizes="(min-width: 1248px) 1248px, 100vw"
+          className="border-y border-border md:aspect-[2.4/1]"
+        />
 
-        <div className="grid grid-cols-1 gap-12 py-16 md:py-24 lg:grid-cols-[16rem_1fr] lg:gap-20">
-          <aside>
-            <dl className="space-y-6 lg:sticky lg:top-24">
-              <div>
-                <dt className="font-mono text-xs tracking-[0.14em] text-subtle uppercase">Role</dt>
-                <dd className="mt-1.5 font-medium">{project.role}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-xs tracking-[0.14em] text-subtle uppercase">Year</dt>
-                <dd className="mt-1.5 font-medium">{project.year}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-xs tracking-[0.14em] text-subtle uppercase">Stack</dt>
-                <dd className="mt-3 flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-border bg-surface px-2.5 py-1 text-[0.8125rem]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-          </aside>
+        <dl className="grid grid-cols-2 gap-px bg-border md:grid-cols-4">
+          {[
+            { label: "Role", value: project.role },
+            { label: "Year", value: project.year },
+            { label: "Category", value: project.category },
+            { label: "Stack", value: project.stack.slice(0, 3).join(", ") },
+          ].map((item) => (
+            <div key={item.label} className="gutter bg-background py-5">
+              <dt>
+                <Label>{item.label}</Label>
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-          <div className="space-y-16">
-            <Reveal>
-              <h2 className="text-2xl font-semibold tracking-tight">Overview</h2>
-              <div className="mt-5 space-y-5 text-lg leading-relaxed text-muted">
-                {project.overview.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </Reveal>
+        <div className="grid grid-cols-1 border-t border-border lg:grid-cols-[1fr_1.4fr]">
+          <div className="gutter py-12 lg:border-r lg:border-border lg:py-20">
+            <h2 className="text-2xl font-medium tracking-tight">Overview</h2>
+            <div className="mt-5 space-y-5 leading-relaxed text-muted">
+              {project.overview.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <Label className="mt-10">Full stack</Label>
+            <p className="mt-3 font-mono text-sm leading-relaxed text-muted">{project.stack.join(" / ")}</p>
+          </div>
 
-            <Reveal>
-              <h2 className="text-2xl font-semibold tracking-tight">Highlights</h2>
-              <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {project.highlights.map((highlight) => (
-                  <li key={highlight.title} className="rounded-2xl border border-border bg-surface p-5">
-                    <p className="flex items-center gap-2 font-medium">
-                      <span className="grid size-5 place-items-center rounded-full bg-accent-soft text-accent">
-                        <Check className="size-3" aria-hidden="true" />
-                      </span>
-                      {highlight.title}
-                    </p>
+          <div className="border-t border-border lg:border-t-0">
+            <h2 className="gutter pt-12 pb-6 text-2xl font-medium tracking-tight lg:pt-20">Highlights</h2>
+            <ol className="divide-y divide-border border-t border-border">
+              {project.highlights.map((highlight, index) => (
+                <li key={highlight.title} className="gutter grid grid-cols-[2rem_1fr] gap-4 py-7">
+                  <span className="pt-0.5 font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="font-medium">{highlight.title}</h3>
                     <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{highlight.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </article>
 
       {next && next.slug !== project.slug ? (
-        <nav aria-label="Next project" className="container-page pb-20">
+        <nav aria-label="Next project" className="border-t border-border">
           <Link
             href={`/projects/${next.slug}`}
-            className="group flex items-center justify-between gap-6 rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-border-strong md:p-8"
+            className="group gutter flex items-center justify-between gap-6 py-10 transition-colors hover:bg-surface md:py-14"
           >
             <div>
-              <p className="font-mono text-xs tracking-[0.14em] text-subtle uppercase">Next project</p>
-              <p className="mt-2 text-2xl font-semibold tracking-tight group-hover:text-accent md:text-3xl">
-                {next.name}
-              </p>
+              <Label>Next project</Label>
+              <p className="mt-3 text-3xl font-medium tracking-tight md:text-5xl">{next.name}</p>
             </div>
-            <span className="grid size-12 shrink-0 place-items-center rounded-full border border-border transition-[background-color,color,border-color] group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
-              <ArrowRight className="size-5" />
-            </span>
+            <ArrowRight className="size-6 shrink-0 text-subtle transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-foreground" />
           </Link>
         </nav>
       ) : null}

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { navigation, site, socials } from "@/content/site";
 import { SocialIcon } from "@/components/icons";
+import { Label, StatusDot } from "@/components/ui/section";
 import { Logo } from "./logo";
 
 export const SiteFooter = () => (
   <footer className="border-t border-border">
-    <div className="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
-      <div className="space-y-4">
+    <div className="gutter grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-[2fr_1fr_1fr] md:py-16">
+      <div className="col-span-2 space-y-4 md:col-span-1">
         <Logo />
         <p className="max-w-xs text-sm leading-relaxed text-muted">
           {site.role}. {site.credential}.
@@ -14,8 +15,8 @@ export const SiteFooter = () => (
       </div>
 
       <nav aria-label="Footer">
-        <p className="mb-3 font-mono text-xs tracking-[0.14em] text-subtle uppercase">Pages</p>
-        <ul className="space-y-2 text-sm">
+        <Label>Pages</Label>
+        <ul className="mt-4 space-y-2.5 text-sm">
           {navigation.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="text-muted transition-colors hover:text-foreground">
@@ -27,28 +28,36 @@ export const SiteFooter = () => (
       </nav>
 
       <div>
-        <p className="mb-3 font-mono text-xs tracking-[0.14em] text-subtle uppercase">Elsewhere</p>
-        <ul className="space-y-2 text-sm">
-          {socials.map((social) => (
-            <li key={social.platform}>
-              <a
-                href={social.href}
-                {...(social.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="inline-flex items-center gap-2 text-muted transition-colors hover:text-foreground"
-              >
-                <SocialIcon platform={social.platform} className="size-3.5" />
-                {social.label}
-              </a>
-            </li>
-          ))}
+        <Label>Elsewhere</Label>
+        <ul className="mt-4 space-y-2.5 text-sm">
+          {socials
+            .filter((social) => social.platform !== "phone")
+            .map((social) => (
+              <li key={social.platform}>
+                <a
+                  href={social.href}
+                  {...(social.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="inline-flex items-center gap-2 text-muted transition-colors hover:text-foreground"
+                >
+                  <SocialIcon platform={social.platform} className="size-3.5" />
+                  {social.label}
+                </a>
+              </li>
+            ))}
         </ul>
       </div>
     </div>
 
-    <div className="container-page border-t border-border py-6 text-xs text-subtle">
+    <div className="gutter flex flex-col gap-3 border-t border-border py-5 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
       <p>
-        © {new Date().getFullYear()} {site.name}. All rights reserved.
+        © {new Date().getFullYear()} {site.name}
       </p>
+      {site.openToWork ? (
+        <p className="inline-flex items-center gap-2">
+          <StatusDot />
+          {site.availability}
+        </p>
+      ) : null}
     </div>
   </footer>
 );

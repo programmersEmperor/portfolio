@@ -33,13 +33,13 @@ export const TestimonialSummary = () => (
           key={testimonial.slug}
           testimonial={testimonial}
           size={36}
-          className="ring-background"
+          className="ring-2 ring-background"
         />
       ))}
     </div>
     <div className="text-sm leading-tight">
       <p className="flex items-center gap-1.5 font-medium">
-        <SocialIcon platform="linkedin" className="size-3.5 text-[#0a66c2] dark:text-[#4d9fe6]" />
+        <SocialIcon platform="linkedin" className="size-3.5 text-muted" />
         {testimonials.length} LinkedIn recommendations
       </p>
       <p className="mt-1 text-muted">{breakdown()}</p>

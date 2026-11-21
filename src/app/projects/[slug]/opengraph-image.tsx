@@ -40,7 +40,7 @@ const ProjectOpenGraphImage = async ({ params }: { params: Promise<Params> | Par
           padding: 72,
           color: "#f3f4f6",
           fontFamily: "sans-serif",
-          background: `radial-gradient(90% 120% at 0% 0%, ${project.accent}55 0%, #0e1015 62%)`,
+          background: `radial-gradient(90% 120% at 0% 0%, ${project.accent}55 0%, #0b0b0d 62%)`,
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>

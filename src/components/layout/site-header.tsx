@@ -13,19 +13,14 @@ import { ThemeToggle } from "./theme-toggle";
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+/** Contact is the header's call to action, so it isn't repeated as a plain link. */
+const links = navigation.filter((item) => item.href !== "/contact");
+
 export const SiteHeader = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setMenuOpen(false), [pathname]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -39,58 +34,54 @@ export const SiteHeader = () => {
   }, [menuOpen]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-        scrolled || menuOpen
-          ? "border-border bg-background/80 backdrop-blur-xl backdrop-saturate-150"
-          : "border-transparent",
-      )}
-    >
+    <header className="sticky top-0 z-50 border-b border-border bg-background/75 backdrop-blur-xl backdrop-saturate-150">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-3 focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background"
       >
         Skip to content
       </a>
 
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Logo />
+      <div className="frame gutter flex h-14 items-center justify-between gap-4">
+        <div className="flex items-center gap-8">
+          <Logo />
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-1 rounded-full border border-border bg-surface/70 p-1">
-            {navigation.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "block rounded-full px-4 py-1.5 text-sm transition-colors",
-                      active
-                        ? "bg-foreground text-background"
-                        : "text-muted hover:text-foreground",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex items-center gap-1">
+              {links.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "block rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
+                        active ? "bg-surface-muted text-foreground" : "text-muted hover:text-foreground",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
 
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
           {site.resume ? (
-            <ButtonLink href={site.resume} variant="secondary" size="sm" className="hidden sm:inline-flex">
+            <ButtonLink href={site.resume} variant="ghost" size="sm" className="hidden sm:inline-flex">
               Résumé
             </ButtonLink>
           ) : null}
+          <ButtonLink href="/contact" size="sm" className="hidden sm:inline-flex">
+            Get in touch
+          </ButtonLink>
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-full text-foreground hover:bg-surface-muted md:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-surface-muted md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -104,16 +95,16 @@ export const SiteHeader = () => {
       <div
         id="mobile-menu"
         hidden={!menuOpen}
-        className="h-[calc(100dvh-4rem)] border-t border-border bg-background md:hidden"
+        className="h-[calc(100dvh-3.5rem)] border-t border-border bg-background md:hidden"
       >
-        <nav aria-label="Mobile" className="container-page flex h-full flex-col justify-between py-8">
-          <ul className="flex flex-col gap-1">
+        <nav aria-label="Mobile" className="gutter flex h-full flex-col justify-between py-6">
+          <ul className="flex flex-col">
             {navigation.map((item, index) => (
               <li key={item.href} className="stagger" style={{ "--i": index } as CSSProperties}>
                 <Link
                   href={item.href}
                   aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  className="flex items-baseline justify-between border-b border-border py-4 text-3xl font-semibold tracking-tight aria-[current=page]:text-accent"
+                  className="flex items-baseline justify-between border-b border-border py-4 text-2xl font-medium tracking-tight aria-[current=page]:text-accent"
                 >
                   {item.label}
                   <span className="font-mono text-xs text-subtle">0{index + 1}</span>
@@ -122,7 +113,7 @@ export const SiteHeader = () => {
             ))}
           </ul>
           {site.resume ? (
-            <ButtonLink href={site.resume} className="w-full">
+            <ButtonLink href={site.resume} variant="secondary" className="w-full">
               View résumé
             </ButtonLink>
           ) : null}

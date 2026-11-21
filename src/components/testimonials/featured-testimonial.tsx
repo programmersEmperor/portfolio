@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Testimonial } from "@/content/types";
-import { cn } from "@/lib/utils";
 import { TestimonialAvatar } from "./testimonial-avatar";
 import { HighlightedQuote, LinkedInProfileLink, RelationshipBadge } from "./testimonial-parts";
 
@@ -18,20 +17,17 @@ export const FeaturedTestimonial = ({ testimonial, compact = false }: FeaturedTe
   return (
     <article
       id={testimonial.slug}
-      className="relative scroll-mt-24 overflow-hidden rounded-[2rem] border border-border bg-surface"
+      className="relative scroll-mt-20 overflow-hidden px-5 py-12 md:px-10 md:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="absolute -top-32 -right-32 size-[28rem] rounded-full bg-accent/12 blur-[110px]"
-      />
+      <div aria-hidden="true" className="absolute -top-32 right-0 -z-10 size-96 rounded-full bg-glow blur-3xl" />
 
-      <div className="relative grid grid-cols-1 gap-10 p-7 md:p-12 lg:grid-cols-[1fr_17rem] lg:gap-14">
-        <div>
-          <p className="font-serif text-[2rem] leading-[1.12] text-foreground italic md:text-5xl">
-            “{testimonial.highlight}”
-          </p>
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+        <p className="text-3xl leading-[1.15] font-medium tracking-tight text-balance md:text-5xl md:leading-[1.1]">
+          “{testimonial.highlight}”
+        </p>
 
-          <blockquote className="mt-8 space-y-4 text-[1.0625rem] leading-relaxed text-muted">
+        <div className="flex flex-col">
+          <blockquote className="space-y-4 leading-relaxed text-muted">
             {shown.map((paragraph) => (
               <p key={paragraph}>
                 <HighlightedQuote quote={paragraph} highlight={testimonial.highlight} />
@@ -42,33 +38,28 @@ export const FeaturedTestimonial = ({ testimonial, compact = false }: FeaturedTe
           {compact && paragraphs.length > shown.length ? (
             <Link
               href={`/testimonials#${testimonial.slug}`}
-              className="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+              className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
             >
               Read the full recommendation
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           ) : null}
-        </div>
 
-        <aside
-          className={cn(
-            "flex items-center gap-4 border-t border-border pt-8",
-            "lg:flex-col lg:items-start lg:self-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10",
-          )}
-        >
-          <TestimonialAvatar testimonial={testimonial} size={80} />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1">
-              <p className="text-lg font-semibold tracking-tight">{testimonial.name}</p>
-              <LinkedInProfileLink testimonial={testimonial} />
+          <footer className="mt-8 flex items-center gap-4 border-t border-border pt-6">
+            <TestimonialAvatar testimonial={testimonial} size={48} />
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-1 font-medium">
+                {testimonial.name}
+                <LinkedInProfileLink testimonial={testimonial} />
+              </p>
+              <p className="text-sm text-muted">{testimonial.role}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <RelationshipBadge type={testimonial.relationshipType} />
+                <time className="font-mono text-xs text-subtle">{testimonial.date}</time>
+              </div>
             </div>
-            <p className="text-sm text-muted">{testimonial.role}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <RelationshipBadge type={testimonial.relationshipType} />
-              <time className="font-mono text-xs text-subtle">{testimonial.date}</time>
-            </div>
-          </div>
-        </aside>
+          </footer>
+        </div>
       </div>
     </article>
   );

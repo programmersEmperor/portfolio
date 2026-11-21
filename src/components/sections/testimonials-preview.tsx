@@ -3,9 +3,8 @@ import { featuredTestimonial, otherTestimonials, testimonials } from "@/content/
 import { FeaturedTestimonial } from "@/components/testimonials/featured-testimonial";
 import { TestimonialCard } from "@/components/testimonials/testimonial-card";
 import { TestimonialSummary } from "@/components/testimonials/testimonial-summary";
-import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
-import { Em, Section, SectionHeading } from "@/components/ui/section";
+import { Section, SectionHeading } from "@/components/ui/section";
 
 const PREVIEW_CARDS = 2;
 
@@ -16,34 +15,28 @@ export const TestimonialsPreview = () => {
   return (
     <Section id="testimonials">
       <SectionHeading
-        eyebrow="Testimonials"
-        title={
-          <>
-            Trusted by the people I&apos;ve <Em>built</Em> with.
-          </>
-        }
+        title="Trusted by the people I've built with."
+        accent="In their own words."
         action={<TestimonialSummary />}
       />
 
-      <Reveal>
+      <div className="border-t border-border">
         <FeaturedTestimonial testimonial={featuredTestimonial} compact />
-      </Reveal>
+      </div>
 
-      <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-px border-t border-border bg-border md:grid-cols-2">
         {otherTestimonials.slice(0, PREVIEW_CARDS).map((testimonial) => (
           <li key={testimonial.slug}>
-            <Reveal className="h-full [&>article]:h-full">
-              <TestimonialCard testimonial={testimonial} />
-            </Reveal>
+            <TestimonialCard testimonial={testimonial} />
           </li>
         ))}
       </ul>
 
-      <Reveal className="mt-10 flex justify-center">
+      <div className="gutter flex justify-center border-t border-border py-8">
         <ButtonLink href="/testimonials" variant="secondary">
           Read all {testimonials.length} testimonials <ArrowRight />
         </ButtonLink>
-      </Reveal>
+      </div>
     </Section>
   );
 };

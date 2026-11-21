@@ -10,7 +10,7 @@ import type { ContactField, ContactState } from "./schema";
 const initialState: ContactState = { status: "idle" };
 
 const fieldStyles =
-  "w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-[0.9375rem] text-foreground transition-[border-color,box-shadow] placeholder:text-subtle hover:border-foreground/25 focus:border-accent focus:ring-4 focus:ring-ring/30 focus:outline-none aria-[invalid=true]:border-danger";
+  "w-full rounded-lg border border-border-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] text-foreground transition-[border-color,box-shadow] placeholder:text-subtle hover:border-subtle focus:border-accent focus:ring-4 focus:ring-ring/25 focus:outline-none aria-[invalid=true]:border-danger";
 
 export const ContactForm = () => {
   const [state, formAction, pending] = useActionState(submitContact, initialState);

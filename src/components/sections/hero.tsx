@@ -1,146 +1,162 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowRight, FileText, MapPin } from "lucide-react";
-import { site, socials } from "@/content/site";
+import { ArrowRight, FileText } from "lucide-react";
+import { impactBars, site } from "@/content/site";
 import { certifications, experience } from "@/content/experience";
+import { marqueeTech } from "@/content/skills";
 import { ButtonLink } from "@/components/ui/button";
-import { Em } from "@/components/ui/section";
-import { SocialIcon } from "@/components/icons";
+import { Label, StatusDot } from "@/components/ui/section";
 import portrait from "../../../public/images/portrait.jpg";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export const Hero = () => {
+export const Hero = () => (
+  <section className="relative overflow-hidden">
+    <div aria-hidden="true" className="bg-dots mask-fade-radial absolute inset-0 -z-10" />
+    <div
+      aria-hidden="true"
+      className="absolute -top-48 left-1/2 -z-10 h-96 w-4/5 -translate-x-1/2 rounded-full bg-glow blur-3xl"
+    />
+
+    <div className="gutter pt-16 text-center md:pt-24">
+      <div className="stagger flex justify-center" style={step(0)}>
+        {site.openToWork ? (
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface/60 py-1 pr-3 pl-3 text-[0.8125rem] text-muted backdrop-blur-sm transition-colors duration-150 hover:text-foreground"
+          >
+            <StatusDot />
+            {site.availability}
+            <ArrowRight className="size-3.5 text-subtle transition-transform duration-150 group-hover:translate-x-0.5" />
+          </Link>
+        ) : (
+          <Label>{site.role}</Label>
+        )}
+      </div>
+
+      <h1
+        className="rise text-gradient mx-auto mt-8 max-w-4xl pb-2 text-[2.5rem] leading-[1.04] font-medium tracking-tight sm:text-6xl lg:text-[4.5rem]"
+        style={step(1)}
+      >
+        I build scalable, <span className="whitespace-nowrap">AI-powered</span> SaaS products.
+      </h1>
+
+      <p className="rise mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted" style={step(2)}>
+        {site.intro}
+      </p>
+
+      <div className="stagger mt-9 flex flex-wrap items-center justify-center gap-3" style={step(3)}>
+        <ButtonLink href="/projects">
+          View my work <ArrowRight />
+        </ButtonLink>
+        {site.resume ? (
+          <ButtonLink href={site.resume} variant="secondary">
+            <FileText /> Résumé
+          </ButtonLink>
+        ) : (
+          <ButtonLink href="/about" variant="secondary">
+            About me
+          </ButtonLink>
+        )}
+      </div>
+    </div>
+
+    <div className="gutter mt-16 pb-0 md:mt-20">
+      <ProfilePanel />
+    </div>
+
+    <TechGrid />
+  </section>
+);
+
+const ProfilePanel = () => {
   const latest = experience[0];
+  const aws = certifications[0];
+  const rows: readonly { label: string; value: string }[] = [
+    { label: "Based in", value: `${site.location.city}, ${site.location.country}` },
+    { label: "Latest", value: `${latest?.roles[0]?.title} · ${latest?.company}` },
+    { label: "Led", value: "Team of five · WaslAfaq" },
+    { label: "Co-founded", value: "MaskAPI" },
+    { label: "Certified", value: aws?.shortName ? `AWS ${aws.shortName}` : site.credential },
+  ];
 
   return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden="true" className="bg-grid mask-fade-b absolute inset-0 -z-10" />
-      <div
-        aria-hidden="true"
-        className="absolute top-[-20%] left-1/2 -z-10 h-[38rem] w-[60rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[120px]"
-      />
+    <div
+      className="edge-highlight rise overflow-hidden rounded-t-2xl border border-b-0 border-border-strong bg-surface text-left shadow-2xl shadow-black/20"
+      style={step(4)}
+    >
+      <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 md:px-5">
+        <p className="flex min-w-0 items-center gap-2 font-mono text-xs text-subtle">
+          <span aria-hidden="true" className="size-2 rounded-full bg-border-strong" />
+          <span className="truncate">
+            mutasim / <span className="text-foreground">overview</span>
+          </span>
+        </p>
+      </div>
 
-      <div className="container-page grid grid-cols-1 items-center gap-14 pt-12 pb-20 md:pt-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-28">
-        <div>
-          <div className="stagger flex flex-wrap items-center gap-2" style={step(0)}>
-            {site.openToWork ? (
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 py-1 pr-3.5 pl-2 text-[0.8125rem] text-muted shadow-sm backdrop-blur">
-                <span className="relative flex size-2">
-                  <span className="absolute inset-0 animate-pulse-dot rounded-full bg-success" />
-                  <span className="relative size-2 rounded-full bg-success" />
-                </span>
-                {site.availability}
-              </p>
-            ) : null}
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 py-1 pr-3.5 pl-2.5 text-[0.8125rem] text-muted shadow-sm backdrop-blur">
-              <MapPin className="size-3.5" aria-hidden="true" />
-              {site.location.city}, {site.location.country}
-            </p>
-          </div>
-
-          <h1
-            className="rise mt-7 text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-6xl lg:text-[4.25rem]"
-            style={step(1)}
-          >
-            Hi, I&apos;m Mutasim.
-            <br />
-            I build <Em>scalable,</Em> <span className="whitespace-nowrap">AI-powered</span> SaaS products.
-          </h1>
-
-          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={step(2)}>
-            {site.intro}
-          </p>
-
-          <div className="stagger mt-9 flex flex-wrap items-center gap-3" style={step(3)}>
-            <ButtonLink href="/projects">
-              View my work <ArrowRight />
-            </ButtonLink>
-            {site.resume ? (
-              <ButtonLink href={site.resume} variant="secondary">
-                <FileText /> View résumé
-              </ButtonLink>
-            ) : null}
-          </div>
-
-          <ul className="stagger mt-10 flex items-center gap-1" style={step(4)} aria-label="Social profiles">
-            {socials
-              .filter((social) => social.platform !== "phone")
-              .map((social) => (
-              <li key={social.platform}>
-                <a
-                  href={social.href}
-                  aria-label={social.label}
-                  {...(social.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
-                >
-                  <SocialIcon platform={social.platform} className="size-[18px]" />
-                </a>
-              </li>
-            ))}
-          </ul>
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,19rem)_1fr]">
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-border md:aspect-auto md:min-h-80 md:border-r md:border-b-0">
+          <Image
+            src={portrait}
+            alt={`Portrait of ${site.name}`}
+            priority
+            placeholder="blur"
+            sizes="(min-width: 768px) 304px, calc(100vw - 40px)"
+            className="img-outline h-full w-full object-cover object-[50%_25%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
         </div>
 
-        <div className="rise relative mx-auto w-full max-w-sm lg:max-w-none" style={step(2)}>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-surface-muted shadow-2xl shadow-foreground/10">
-            <Image
-              src={portrait}
-              alt={`Portrait of ${site.name}`}
-              priority
-              placeholder="blur"
-              sizes="(min-width: 1024px) 460px, (min-width: 424px) 384px, calc(100vw - 40px)"
-              className="h-full w-full object-cover object-[50%_30%]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent"
-            />
-            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/35 px-4 py-3 text-white backdrop-blur-md">
-              <div className="min-w-0">
-                <p className="text-[0.6875rem] tracking-wider text-white/70 uppercase">Most recently</p>
-                <p className="truncate text-sm font-medium">
-                  {latest?.roles[0]?.title} · {latest?.company}
-                </p>
-              </div>
-              <span className="font-mono text-xs text-white/70">{latest?.period.split("–")[1]?.trim()}</span>
-            </div>
+        <div className="flex flex-col">
+          <div className="border-b border-border px-5 py-5 md:px-7">
+            <p className="text-xl font-medium tracking-tight">{site.name}</p>
+            <p className="mt-1 text-sm text-muted">{site.role}</p>
           </div>
 
-          <AwsBadgeChip />
+          <dl className="divide-y divide-border">
+            {rows.map((row) => (
+              <div key={row.label} className="grid grid-cols-[6.5rem_1fr] gap-4 px-5 py-2.5 text-sm md:px-7">
+                <dt className="text-subtle">{row.label}</dt>
+                <dd className="truncate">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-auto border-t border-border px-5 py-5 md:px-7">
+            <Label className="mb-3">Measured impact</Label>
+            <ul className="space-y-2.5">
+              {impactBars.map((bar, index) => (
+                <li key={bar.label} className="grid grid-cols-[7.5rem_1fr_2.5rem] items-center gap-3 text-xs">
+                  <span className="truncate text-muted">{bar.label}</span>
+                  <span className="relative h-1.5 overflow-hidden rounded-full bg-surface-muted">
+                    <span
+                      className="absolute inset-y-0 left-0 origin-left animate-grow rounded-full bg-accent"
+                      style={{ width: `${bar.after}%`, animationDelay: `${600 + index * 120}ms` }}
+                    />
+                  </span>
+                  <span className="text-right font-mono text-foreground tabular-nums">{bar.change}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
-const AwsBadgeChip = () => {
-  const aws = certifications[0];
-  if (!aws) return null;
-
-  const content = (
-    <>
-      <Image src={aws.badge.src} alt="" width={32} height={37} unoptimized className="h-9 w-auto" />
-      <span className="leading-tight">
-        <span className="block text-[0.6875rem] text-muted">AWS Certified</span>
-        <span className="block text-sm font-semibold">{aws.shortName}</span>
-      </span>
-      {aws.verifyUrl ? <span className="sr-only"> — verify on Credly</span> : null}
-    </>
-  );
-
-  const className =
-    "absolute -top-4 -left-4 flex items-center gap-2.5 rounded-2xl border border-border bg-surface py-2 pr-4 pl-2.5 shadow-lg transition-transform duration-300 sm:-left-8";
-
-  return aws.verifyUrl ? (
-    <a
-      href={aws.verifyUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${className} hover:-translate-y-0.5`}
-    >
-      {content}
-    </a>
-  ) : (
-    <div className={className}>{content}</div>
-  );
-};
+const TechGrid = () => (
+  <div className="border-t border-border-strong">
+    <ul className="grid grid-cols-3 gap-px bg-border md:grid-cols-6" aria-label="Daily toolkit">
+      {marqueeTech.map((tech) => (
+        <li
+          key={tech}
+          className="bg-background px-3 py-5 text-center font-mono text-xs text-muted transition-colors duration-150 hover:text-foreground"
+        >
+          {tech}
+        </li>
+      ))}
+    </ul>
+  </div>
+);

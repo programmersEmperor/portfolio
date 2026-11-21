@@ -2,7 +2,6 @@ import { JsonLd } from "@/components/json-ld";
 import { profilePage } from "@/lib/structured-data";
 import { site } from "@/content/site";
 import { Hero } from "@/components/sections/hero";
-import { TechMarquee } from "@/components/sections/tech-marquee";
 import { Stats } from "@/components/sections/stats";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { AboutPreview } from "@/components/sections/about-preview";
@@ -17,12 +16,11 @@ export default function HomePage() {
     <>
       <JsonLd data={profilePage("/", `${site.name} — ${site.role}`)} />
       <Hero />
-      <TechMarquee />
-      <FeaturedProjects />
       <Stats />
+      <FeaturedProjects />
+      <Expertise showSkills={false} />
       <AboutPreview />
       <TestimonialsPreview />
-      <Expertise showSkills={false} />
       <Certifications />
       <BeyondWork />
       <ContactCta />

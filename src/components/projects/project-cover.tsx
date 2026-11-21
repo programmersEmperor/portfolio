@@ -30,23 +30,25 @@ export const ProjectCover = ({ project, priority, sizes, className }: ProjectCov
           alt={cover.alt}
           fill
           priority={priority}
-          sizes={sizes ?? "(min-width: 1152px) 532px, (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"}
+          sizes={sizes ?? "(min-width: 1248px) 400px, (min-width: 768px) 33vw, 100vw"}
           style={{ backgroundColor: cover.background }}
           className={cn(
+            "img-outline",
             cover.fit === "contain" ? "object-contain" : "object-cover",
             objectPositions[cover.position ?? "center"],
             "transition-transform duration-700 ease-out group-hover:scale-[1.03]",
           )}
         />
       ) : (
+        // `dark` re-scopes the theme tokens so these covers stay dark in both themes.
         <div
-          className="absolute inset-0 flex items-center justify-center p-6 transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:p-10"
+          className="dark absolute inset-0 flex items-center justify-center bg-background p-6 transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:p-10"
           style={{
-            background:
-              "radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--project-accent) 38%, #0b0d12) 0%, #0b0d12 62%)",
+            backgroundImage:
+              "radial-gradient(90% 80% at 0% 0%, color-mix(in oklab, var(--project-accent) 26%, transparent), transparent 70%)",
           }}
         >
-          <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-60 invert" />
+          <div aria-hidden="true" className="bg-dots mask-fade-radial absolute inset-0" />
           {cover.kind === "code" ? <CodeWindow filename={cover.filename} code={cover.code} /> : null}
           {cover.kind === "brand" ? <BrandMark monogram={cover.monogram} tagline={cover.tagline} /> : null}
         </div>
@@ -56,27 +58,25 @@ export const ProjectCover = ({ project, priority, sizes, className }: ProjectCov
 };
 
 const CodeWindow = ({ filename, code }: { filename: string; code: string }) => (
-  <figure className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/10 bg-[#0d1017]/90 shadow-2xl shadow-black/50 backdrop-blur">
-    <figcaption className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
-      <span className="size-2.5 rounded-full bg-white/15" />
-      <span className="size-2.5 rounded-full bg-white/15" />
-      <span className="size-2.5 rounded-full bg-white/15" />
-      <span className="ml-2 font-mono text-[0.6875rem] text-white/50">{filename}</span>
+  <figure className="edge-highlight relative w-full max-w-md overflow-hidden rounded-lg border border-border-strong bg-surface/90 text-foreground shadow-2xl shadow-black/40 backdrop-blur">
+    <figcaption className="flex items-center gap-2 border-b border-border px-3.5 py-2">
+      <span aria-hidden="true" className="size-2 rounded-full bg-border-strong" />
+      <span className="font-mono text-[0.6875rem] text-subtle">{filename}</span>
     </figcaption>
-    <pre className="overflow-hidden p-4 font-mono text-[0.6875rem] leading-relaxed text-white/85 sm:text-xs">
+    <pre className="overflow-hidden p-3.5 font-mono text-[0.6875rem] leading-relaxed text-muted sm:text-xs">
       <code>{code}</code>
     </pre>
   </figure>
 );
 
 const BrandMark = ({ monogram, tagline }: { monogram: string; tagline: string }) => (
-  <div className="relative text-center">
+  <div className="relative text-center text-foreground">
     <p
-      className="text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl"
-      style={{ textShadow: "0 0 40px color-mix(in oklab, var(--project-accent) 70%, transparent)" }}
+      className="text-4xl font-medium tracking-tighter sm:text-5xl"
+      style={{ textShadow: "0 0 48px color-mix(in oklab, var(--project-accent) 65%, transparent)" }}
     >
       {monogram}
     </p>
-    <p className="mt-3 font-mono text-[0.6875rem] tracking-[0.16em] text-white/60 uppercase">{tagline}</p>
+    <p className="mt-3 font-mono text-[0.6875rem] tracking-wide text-subtle uppercase">{tagline}</p>
   </div>
 );

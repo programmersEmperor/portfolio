@@ -2,43 +2,51 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ───────────────────────── Design tokens ───────────────────────── */
+/* ───────────────────────── Design tokens ─────────────────────────
+ * Dark is the primary theme (Linear / Supabase lineage): near-black canvas, hairline borders made of
+ * translucent ink so they adapt to any surface, one restrained green accent.
+ * Components style against these tokens only — flipping the theme is a one-place change.
+ */
 
 :root {
-  --background: oklch(0.985 0.002 250);
+  --background: oklch(0.992 0.002 270);
   --surface: oklch(1 0 0);
-  --surface-muted: oklch(0.965 0.004 250);
-  --foreground: oklch(0.2 0.015 260);
-  --muted: oklch(0.5 0.015 260);
-  --subtle: oklch(0.53 0.014 260);
-  --border: oklch(0.91 0.006 250);
-  --border-strong: oklch(0.84 0.008 250);
-  --accent: oklch(0.52 0.2 262);
-  --accent-soft: oklch(0.52 0.2 262 / 0.1);
+  --surface-muted: oklch(0.972 0.003 270);
+  --foreground: oklch(0.19 0.01 270);
+  --muted: oklch(0.45 0.01 270);
+  --subtle: oklch(0.52 0.01 270);
+  --border: oklch(0 0 0 / 0.08);
+  --border-strong: oklch(0 0 0 / 0.15);
+  --accent: oklch(0.5 0.13 160);
+  --accent-soft: oklch(0.5 0.13 160 / 0.1);
   --accent-foreground: oklch(0.99 0 0);
-  --success: oklch(0.62 0.15 152);
-  --danger: oklch(0.58 0.2 25);
-  --ring: oklch(0.52 0.2 262 / 0.45);
-  --grid-line: oklch(0.2 0.015 260 / 0.05);
+  --success: oklch(0.55 0.15 155);
+  --danger: oklch(0.55 0.2 25);
+  --ring: oklch(0.5 0.13 160 / 0.45);
+  --glow: oklch(0.7 0.16 160 / 0.16);
+  --dot: oklch(0 0 0 / 0.1);
+  --highlight: inset 0 1px 0 oklch(1 0 0 / 0.9);
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.155 0.008 265);
-  --surface: oklch(0.195 0.01 265);
-  --surface-muted: oklch(0.225 0.011 265);
-  --foreground: oklch(0.95 0.004 250);
-  --muted: oklch(0.72 0.012 260);
-  --subtle: oklch(0.67 0.012 260);
-  --border: oklch(0.28 0.012 265);
-  --border-strong: oklch(0.36 0.014 265);
-  --accent: oklch(0.7 0.16 262);
-  --accent-soft: oklch(0.7 0.16 262 / 0.14);
-  --accent-foreground: oklch(0.16 0.02 265);
-  --success: oklch(0.74 0.16 152);
-  --danger: oklch(0.7 0.18 25);
-  --ring: oklch(0.7 0.16 262 / 0.5);
-  --grid-line: oklch(0.95 0.004 250 / 0.045);
+  --background: oklch(0.145 0.004 270);
+  --surface: oklch(0.18 0.005 270);
+  --surface-muted: oklch(0.215 0.006 270);
+  --foreground: oklch(0.975 0.002 270);
+  --muted: oklch(0.74 0.008 270);
+  --subtle: oklch(0.62 0.01 270);
+  --border: oklch(1 0 0 / 0.08);
+  --border-strong: oklch(1 0 0 / 0.15);
+  --accent: oklch(0.8 0.17 160);
+  --accent-soft: oklch(0.8 0.17 160 / 0.12);
+  --accent-foreground: oklch(0.2 0.04 160);
+  --success: oklch(0.8 0.17 160);
+  --danger: oklch(0.72 0.18 25);
+  --ring: oklch(0.8 0.17 160 / 0.5);
+  --glow: oklch(0.8 0.17 160 / 0.13);
+  --dot: oklch(1 0 0 / 0.1);
+  --highlight: inset 0 1px 0 oklch(1 0 0 / 0.08);
   color-scheme: dark;
 }
 
@@ -57,14 +65,14 @@
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
+  --color-glow: var(--glow);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-marquee: marquee 40s linear infinite;
   --animate-pulse-dot: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-grow: grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ───────────────────────── Keyframes ───────────────────────── */
@@ -72,19 +80,19 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
 }
 
 @keyframes rise {
   from {
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+@keyframes grow {
+  from {
+    transform: scaleX(0);
   }
 }
 
@@ -95,8 +103,8 @@
     transform: scale(1);
   }
   50% {
-    opacity: 0.35;
-    transform: scale(1.9);
+    opacity: 0.3;
+    transform: scale(2);
   }
 }
 
@@ -111,14 +119,15 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
   }
 
   h1,
@@ -127,7 +136,9 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li,
+  blockquote {
     text-wrap: pretty;
   }
 
@@ -138,51 +149,110 @@
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline-offset: 2px;
     border-radius: 4px;
   }
 }
 
 /* ───────────────────────── Utilities ───────────────────────── */
 
-@utility container-page {
+/* The page "frame": content lives between two hairlines on wide screens, like an architectural grid. */
+@utility frame {
   width: 100%;
-  max-width: 72rem;
+  max-width: 78rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
 
-  @media (width >= 48rem) {
-    padding-inline: 2rem;
+  @media (width >= 80rem) {
+    border-inline: 1px solid var(--border);
   }
 }
 
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
+@utility gutter {
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
 }
 
-@utility mask-fade-x {
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+@utility bg-dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 @utility mask-fade-b {
-  mask-image: linear-gradient(to bottom, black 40%, transparent);
+  mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
 }
 
-/* Marker-style highlight for quoted excerpts */
-@utility highlight-marker {
-  background-color: transparent;
+@utility mask-fade-radial {
+  mask-image: radial-gradient(70% 70% at 50% 30%, black 20%, transparent 100%);
+}
+
+/* Vertical ink fade for hero headlines — the signature "lit from above" gradient. */
+@utility text-gradient {
   background-image: linear-gradient(
-    transparent 58%,
-    color-mix(in oklab, var(--accent) 22%, transparent) 58%
+    180deg,
+    var(--foreground) 35%,
+    color-mix(in oklab, var(--foreground) 48%, transparent)
   );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Top-edge light catch on raised surfaces. */
+@utility edge-highlight {
+  box-shadow: var(--highlight);
+}
+
+/* Neutral image outline: pure black/white at 10% so it never tints the photo's edge. */
+@utility img-outline {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+
+  :where(.dark) & {
+    outline-color: oklch(1 0 0 / 0.1);
+  }
+}
+
+/* Marker highlight for the excerpt inside a quote. */
+@utility highlight-marker {
+  background-color: color-mix(in oklab, var(--accent) 16%, transparent);
   color: var(--foreground);
-  border-radius: 2px;
-  padding-inline: 1px;
+  border-radius: 3px;
+  padding-inline: 2px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/*
+ * Pointer spotlight for interactive cells. <Spotlight> feeds --mx/--my; the glow is a pseudo-element
+ * so it never affects layout and only paints on hover-capable devices.
+ */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      28rem circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in oklab, var(--foreground) 7%, transparent),
+      transparent 70%
+    );
+    transition: opacity 300ms ease-out;
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
 }
 
 /* Staggered load animation for small UI: set --i on each child */
@@ -210,7 +280,7 @@
       animation: fade-up linear both;
       animation-timeline: view();
       /* A fixed distance (not %) so tall elements already on screen at load are fully visible. */
-      animation-range: entry 0px entry 180px;
+      animation-range: entry 0px entry 160px;
     }
   }
 }

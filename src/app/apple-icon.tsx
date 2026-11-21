@@ -14,7 +14,7 @@ const AppleIcon = () =>
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#111827",
+          background: "#0b0b0d",
           color: "#ffffff",
           fontSize: 76,
           fontWeight: 700,
