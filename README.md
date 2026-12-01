@@ -10,7 +10,6 @@ Every page is statically generated at build time. There is no CMS and no databas
 - **TypeScript** (strict) and **Tailwind CSS v4** with semantic design tokens
 - **next-themes** for light / dark / system themes
 - CSS-only motion (staggered entrances, scroll reveal, marquee) that respects `prefers-reduced-motion`
-- Contact form via a Server Action → EmailJS REST API, validated with **zod**, with a honeypot
 
 ## Editing content
 
@@ -31,7 +30,7 @@ Testimonial photos are picked up automatically at build time from `public/images
 
 ```bash
 pnpm install
-cp .env.example .env.local   # EmailJS keys for the contact form
+cp .env.example .env.local   # optional public links (résumé, Credly, phone)
 pnpm dev
 ```
 

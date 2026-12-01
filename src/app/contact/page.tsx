@@ -6,7 +6,6 @@ import { buttonStyles } from "@/components/ui/button";
 import { SocialIcon } from "@/components/icons";
 import { PageHeader } from "@/components/ui/page-header";
 import { Label, Section, StatusDot } from "@/components/ui/section";
-import { ContactForm } from "./contact-form";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -24,15 +23,9 @@ export default function ContactPage() {
         description="Tell me what you're building, the role you're hiring for, or where you're stuck. I usually reply within one or two working days."
       />
 
-      <section className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr]">
-        <div className="gutter py-10 md:py-14 lg:border-r lg:border-border">
-          <h2 className="text-xl font-medium tracking-tight">Send a message</h2>
-          <p className="mt-1.5 mb-8 text-[0.9375rem] text-muted">It goes straight to my inbox.</p>
-          <ContactForm />
-        </div>
-
-        <div className="order-first flex flex-col border-b border-border lg:order-none lg:border-b-0">
-          <div className="gutter py-8 md:py-10">
+      <section className="grid grid-cols-1 lg:grid-cols-2">
+        <div className="border-b border-border lg:border-r lg:border-b-0">
+          <div className="gutter py-8 md:py-10 lg:py-14">
             {site.openToWork ? (
               <>
                 <p className="inline-flex items-center gap-2.5 text-sm font-medium">
@@ -69,8 +62,9 @@ export default function ContactPage() {
               </a>
             ) : null}
           </div>
+        </div>
 
-          <ul className="divide-y divide-border border-t border-border">
+        <ul className="divide-y divide-border">
             {socials.map((social) => (
               <li key={social.platform}>
                 <a
@@ -88,8 +82,7 @@ export default function ContactPage() {
                 </a>
               </li>
             ))}
-          </ul>
-        </div>
+        </ul>
       </section>
 
       <Section>
