@@ -1,7 +1,4 @@
-import type { Testimonial } from "./types";
-
-export const recommendationsUrl =
-  "https://www.linkedin.com/in/mutasim-al-mualimi/details/recommendations/";
+import type { Testimonial } from "../types";
 
 /**
  * LinkedIn recommendations, copied verbatim. Ordered by weight; `featured` gets the editorial treatment.
@@ -94,14 +91,3 @@ If you’re looking for someone who blends strong engineering with product think
       "Mutasim is a talented full stack engineer with a strong grasp of SEO and a knack for building thoughtful, effective features. His ability to balance clean, maintainable code with strategies that drive real visibility makes him a valuable asset to any project. Highly recommended.",
   },
 ];
-
-export const relationshipLabels = {
-  manager: "Managed me",
-  senior: "Senior leader",
-  peer: "Teammate",
-  partner: "Partner",
-} as const;
-
-export const featuredTestimonial = testimonials.find((testimonial) => testimonial.featured) ?? testimonials[0];
-
-export const otherTestimonials = testimonials.filter((testimonial) => testimonial !== featuredTestimonial);

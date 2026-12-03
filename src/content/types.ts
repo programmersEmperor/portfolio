@@ -2,7 +2,6 @@ export type SocialPlatform = "github" | "linkedin" | "youtube" | "email" | "what
 
 export type SocialLink = {
   platform: SocialPlatform;
-  label: string;
   href: string;
   handle: string;
   /** External profiles open in a new tab; mailto:/tel: links stay in place. */
@@ -15,6 +14,14 @@ export type Stat = {
   value: string;
   label: string;
   detail: string;
+};
+
+/** A before/after figure from a past role, drawn as a bar in the hero panel. */
+export type ImpactBar = {
+  label: string;
+  change: string;
+  /** The "after" value as a percentage of "before". */
+  after: number;
 };
 
 export type Role = {
@@ -122,9 +129,9 @@ export type Testimonial = {
   /** How you worked together, as LinkedIn phrases it. */
   relationship: string;
   date: string;
-  /** The recommendation text, copied verbatim from LinkedIn. */
+  /** Verbatim LinkedIn text in English; a translation of it in other locales. */
   quote: string;
-  /** A verbatim excerpt of `quote`, used as the pull quote and marked inside the text. */
+  /** A word-for-word excerpt of `quote`, used as the pull quote and marked inside the text. */
   highlight: string;
   featured?: boolean;
   profileUrl?: string;

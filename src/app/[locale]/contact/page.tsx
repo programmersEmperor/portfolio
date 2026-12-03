@@ -1,55 +1,62 @@
-import { pageMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
 import { MapPin, Plus } from "lucide-react";
-import { faqs } from "@/content/faqs";
+import type { Locale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
+import { getContent } from "@/content";
 import { contactPhone, site, socials } from "@/content/site";
 import { buttonStyles } from "@/components/ui/button";
 import { SocialIcon } from "@/components/icons";
 import { PageHeader } from "@/components/ui/page-header";
 import { Label, Section, StatusDot } from "@/components/ui/section";
 
-export const metadata = pageMetadata({
-  title: "Contact",
-  description:
-    "Get in touch with Mutasim Al-Mualimi about senior engineering roles, contracts or collaborations.",
-  path: "/contact",
-});
+type Props = { params: Promise<{ locale: Locale }> };
 
-export default function ContactPage() {
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "ContactPage" });
+  return pageMetadata({ locale, title: t("metaTitle"), description: t("metaDescription"), path: "/contact" });
+};
+
+export default async function ContactPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("ContactPage");
+  const tSite = await getTranslations("Site");
+  const tSocials = await getTranslations("Socials");
+  const { faqs } = getContent(locale);
+
   return (
     <>
-      <PageHeader
-        path="/contact"
-        title="Let's talk about your next product."
-        description="Tell me what you're building, the role you're hiring for, or where you're stuck. I usually reply within one or two working days."
-      />
+      <PageHeader path="/contact" title={t("title")} description={t("description")} />
 
       <section className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="border-b border-border lg:border-r lg:border-b-0">
+        <div className="border-b border-border lg:border-e lg:border-b-0">
           <div className="gutter py-8 md:py-10 lg:py-14">
             {site.openToWork ? (
               <>
                 <p className="inline-flex items-center gap-2.5 text-sm font-medium">
                   <StatusDot />
-                  {site.availability}
+                  {tSite("availability")}
                 </p>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
-                  Senior full-stack or frontend roles, remote or on-site, and selected freelance projects.
+                  {t("openToWorkDetail")}
                 </p>
               </>
             ) : (
               <>
                 <p className="inline-flex items-center gap-2.5 text-sm font-medium">
                   <span className="size-2 rounded-full bg-subtle" />
-                  Not looking for new roles right now
+                  {t("notLooking")}
                 </p>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
-                  I&apos;m always happy to connect with other engineers and hear about interesting products.
+                  {t("notLookingDetail")}
                 </p>
               </>
             )}
             <p className="mt-5 flex items-center gap-2 text-sm text-muted">
               <MapPin className="size-4 text-subtle" aria-hidden="true" />
-              Based in {site.location.city}, {site.location.country}
+              {t("basedIn", { location: tSite("location") })}
             </p>
             {contactPhone ? (
               <a
@@ -58,7 +65,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className={buttonStyles({ variant: "secondary", className: "mt-6 w-full" })}
               >
-                <SocialIcon platform="whatsapp" /> Message me on WhatsApp
+                <SocialIcon platform="whatsapp" /> {t("whatsapp")}
               </a>
             ) : null}
           </div>
@@ -76,8 +83,10 @@ export default function ContactPage() {
                     <SocialIcon platform={social.platform} className="size-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium">{social.label}</span>
-                    <span className="block truncate font-mono text-xs text-subtle">{social.handle}</span>
+                    <span className="block text-sm font-medium">{tSocials(social.platform)}</span>
+                    <span dir="ltr" className="block truncate font-mono text-xs text-subtle">
+                      {social.handle}
+                    </span>
                   </span>
                 </a>
               </li>
@@ -87,10 +96,10 @@ export default function ContactPage() {
 
       <Section>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr]">
-          <div className="gutter pt-16 pb-6 lg:py-24 lg:border-r lg:border-border">
-            <Label className="text-accent">FAQ</Label>
+          <div className="gutter pt-16 pb-6 lg:py-24 lg:border-e lg:border-border">
+            <Label className="text-accent">{t("faqLabel")}</Label>
             <h2 className="mt-5 text-3xl leading-[1.12] font-medium tracking-tight md:text-4xl">
-              Frequently asked questions.
+              {t("faqTitle")}
             </h2>
           </div>
           <div className="divide-y divide-border border-t border-border lg:border-t-0">
@@ -103,7 +112,7 @@ export default function ContactPage() {
                     className="size-4 shrink-0 text-subtle transition-transform duration-300 group-open:rotate-45"
                   />
                 </summary>
-                <p className="mt-3 pr-10 leading-relaxed text-muted">{faq.answer}</p>
+                <p className="mt-3 pe-10 leading-relaxed text-muted">{faq.answer}</p>
               </details>
             ))}
           </div>

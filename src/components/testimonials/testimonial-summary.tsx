@@ -1,48 +1,44 @@
-import { relationshipLabels, testimonials } from "@/content/testimonials";
+import { useLocale, useTranslations } from "next-intl";
+import { getContent } from "@/content";
 import type { RelationshipType } from "@/content/types";
 import { SocialIcon } from "@/components/icons";
 import { TestimonialAvatar } from "./testimonial-avatar";
 
-const pluralLabels: Record<RelationshipType, string> = {
-  manager: "manager",
-  senior: "senior leader",
-  peer: "teammate",
-  partner: "partner",
-};
+/** Display order of the breakdown, most senior first. */
+const RELATIONSHIP_ORDER: readonly RelationshipType[] = ["manager", "senior", "peer", "partner"];
 
-const breakdown = () => {
+/** Avatar stack + count: quick social proof that links people to the source. */
+export const TestimonialSummary = () => {
+  const t = useTranslations("Testimonials");
+  const { testimonials } = getContent(useLocale());
+
   const counts = new Map<RelationshipType, number>();
   for (const testimonial of testimonials) {
     counts.set(testimonial.relationshipType, (counts.get(testimonial.relationshipType) ?? 0) + 1);
   }
-  return (Object.keys(relationshipLabels) as RelationshipType[])
-    .filter((type) => counts.has(type))
-    .map((type) => {
-      const count = counts.get(type) ?? 0;
-      return `${count} ${pluralLabels[type]}${count > 1 ? "s" : ""}`;
-    })
+  const breakdown = RELATIONSHIP_ORDER.filter((type) => counts.has(type))
+    .map((type) => t(`count.${type}`, { count: counts.get(type) ?? 0 }))
     .join(" · ");
-};
 
-/** Avatar stack + count: quick social proof that links people to the source. */
-export const TestimonialSummary = () => (
-  <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-    <div className="flex -space-x-2">
-      {testimonials.slice(0, 5).map((testimonial) => (
-        <TestimonialAvatar
-          key={testimonial.slug}
-          testimonial={testimonial}
-          size={36}
-          className="ring-2 ring-background"
-        />
-      ))}
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+      <div className="flex -space-x-2 rtl:space-x-reverse">
+        {testimonials.slice(0, 5).map((testimonial) => (
+          <TestimonialAvatar
+            key={testimonial.slug}
+            testimonial={testimonial}
+            size={36}
+            className="ring-2 ring-background"
+          />
+        ))}
+      </div>
+      <div className="text-sm leading-tight">
+        <p className="flex items-center gap-1.5 font-medium">
+          <SocialIcon platform="linkedin" className="size-3.5 text-muted" />
+          {t("summary", { count: testimonials.length })}
+        </p>
+        <p className="mt-1 text-muted">{breakdown}</p>
+      </div>
     </div>
-    <div className="text-sm leading-tight">
-      <p className="flex items-center gap-1.5 font-medium">
-        <SocialIcon platform="linkedin" className="size-3.5 text-muted" />
-        {testimonials.length} LinkedIn recommendations
-      </p>
-      <p className="mt-1 text-muted">{breakdown()}</p>
-    </div>
-  </div>
-);
+  );
+};

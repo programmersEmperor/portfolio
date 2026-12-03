@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { ImageResponse } from "next/og";
-import { getProject, projects } from "@/content/projects";
-import { site } from "@/content/site";
+import { getTranslations } from "next-intl/server";
+import { getContent, getProject } from "@/content";
+import { routing } from "@/i18n/routing";
 
 type Params = { slug: string };
 
@@ -10,7 +11,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Project preview";
 
-export const generateStaticParams = (): Params[] => projects.map((project) => ({ slug: project.slug }));
+export const generateStaticParams = (): Params[] =>
+  getContent(routing.defaultLocale).projects.map((project) => ({ slug: project.slug }));
 
 const MIME_TYPES: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg" };
 
@@ -23,8 +25,10 @@ const loadCover = async (src: string) => {
 
 const ProjectOpenGraphImage = async ({ params }: { params: Promise<Params> | Params }) => {
   const { slug } = await params;
-  const project = getProject(slug);
+  // English for every locale: next/og ships a Latin-only default font.
+  const project = getProject("en", slug);
   if (!project) return new Response("Not found", { status: 404 });
+  const t = await getTranslations({ locale: "en", namespace: "Site" });
 
   const cover = project.cover.kind === "image" ? await loadCover(project.cover.src) : undefined;
 
@@ -67,7 +71,7 @@ const ProjectOpenGraphImage = async ({ params }: { params: Promise<Params> | Par
               </div>
             ))}
           </div>
-          <div style={{ marginTop: 40, fontSize: 20, color: "#6b7280" }}>{`${site.name} · almualimi.com`}</div>
+          <div style={{ marginTop: 40, fontSize: 20, color: "#6b7280" }}>{`${t("name")} · almualimi.com`}</div>
         </div>
 
         {cover ? (

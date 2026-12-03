@@ -1,20 +1,23 @@
 import { ArrowRight } from "lucide-react";
-import { featuredProjects } from "@/content/projects";
+import { useLocale, useTranslations } from "next-intl";
+import { getContent } from "@/content";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/ui/section";
 
 export const FeaturedProjects = () => {
-  const [lead, ...rest] = featuredProjects;
+  const t = useTranslations("FeaturedProjects");
+  const { projects } = getContent(useLocale());
+  const [lead, ...rest] = projects.filter((project) => project.featured);
 
   return (
     <Section id="work">
       <SectionHeading
-        title="Products shipped end to end."
-        accent="Co-founded, AI-driven, team-built."
+        title={t("title")}
+        accent={t("accent")}
         action={
           <ButtonLink href="/projects" variant="secondary" size="sm">
-            All projects <ArrowRight />
+            {t("allProjects")} <ArrowRight className="rtl:-scale-x-100" />
           </ButtonLink>
         }
       />

@@ -1,0 +1,211 @@
+{
+  "Site": {
+    "name": "Mutasim Al-Mualimi",
+    "shortName": "Mutasim",
+    "firstName": "Mutasim",
+    "lastName": "Al-Mualimi",
+    "role": "Senior Full-Stack Software Engineer",
+    "credential": "AWS Certified Solutions Architect",
+    "description": "Senior Full-Stack Software Engineer and AWS Certified Solutions Architect. I build scalable, AI-powered SaaS products with React, Next.js, Node.js and AWS.",
+    "availability": "Open to new opportunities",
+    "location": "Riyadh, Saudi Arabia"
+  },
+  "Navigation": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "testimonials": "Testimonials",
+    "contact": "Contact"
+  },
+  "Socials": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "youtube": "YouTube",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "phone": "Phone"
+  },
+  "ProjectCategories": {
+    "SaaS": "SaaS",
+    "Product": "Product",
+    "Open source": "Open source",
+    "AI": "AI"
+  },
+  "Header": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main",
+    "mobileNav": "Mobile",
+    "resume": "Résumé",
+    "viewResume": "View résumé",
+    "getInTouch": "Get in touch",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Toggle color theme"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "locale": "{locale, select, en {English} ar {العربية} other {Unknown}}"
+  },
+  "Logo": {
+    "home": "{name} — home"
+  },
+  "Footer": {
+    "nav": "Footer",
+    "pages": "Pages",
+    "elsewhere": "Elsewhere",
+    "copyright": "© {year} {name}"
+  },
+  "Hero": {
+    "headline": "I build scalable, <nowrap>AI-powered</nowrap> SaaS products.",
+    "intro": "Senior full-stack engineer with 4+ years shipping React, Next.js and Node.js products. I've led a team of five, founded MaskAPI, and design cloud systems that are secure, available and cost-efficient.",
+    "viewWork": "View my work",
+    "resume": "Résumé",
+    "aboutMe": "About me",
+    "portraitAlt": "Portrait of {name}",
+    "basedIn": "Based in",
+    "latest": "Latest",
+    "led": "Led",
+    "ledValue": "Team of five · WaslAfaq",
+    "coFounded": "Founded",
+    "certified": "Certified",
+    "measuredImpact": "Measured impact",
+    "toolkit": "Daily toolkit"
+  },
+  "FeaturedProjects": {
+    "title": "Products shipped end to end.",
+    "accent": "Founded, AI-driven, team-built.",
+    "allProjects": "All projects"
+  },
+  "Expertise": {
+    "title": "End to end, from pixel to production.",
+    "accent": "Speed, reliability, code that's easy to change."
+  },
+  "AboutPreview": {
+    "label": "Experience",
+    "title": "Engineer, team lead, founder.",
+    "body": "I started as a freelancer in 2022, grew from junior to senior engineer at WaslAfaq, led a team of five, founded MaskAPI, and most recently built AI-powered talent features at Lumofy.",
+    "more": "More about me"
+  },
+  "ExperienceTimeline": {
+    "promotions": "{count, plural, one {# promotion} other {# promotions}}"
+  },
+  "TestimonialsPreview": {
+    "title": "Trusted by the people I've built with.",
+    "accent": "In their own words.",
+    "readAll": "Read all {count} testimonials"
+  },
+  "Testimonials": {
+    "relationship": {
+      "manager": "Managed me",
+      "senior": "Senior leader",
+      "peer": "Teammate",
+      "partner": "Partner"
+    },
+    "count": {
+      "manager": "{count, plural, one {# manager} other {# managers}}",
+      "senior": "{count, plural, one {# senior leader} other {# senior leaders}}",
+      "peer": "{count, plural, one {# teammate} other {# teammates}}",
+      "partner": "{count, plural, one {# partner} other {# partners}}"
+    },
+    "summary": "{count} LinkedIn recommendations",
+    "pullQuote": "“{quote}”",
+    "readFull": "Read the full recommendation",
+    "onLinkedIn": "{name} on LinkedIn"
+  },
+  "Certifications": {
+    "active": "Active",
+    "issuedBy": "Issued by {issuer}",
+    "domains": "Exam domains",
+    "verify": "Verify on Credly"
+  },
+  "BeyondWork": {
+    "title": "Sharing what I learn.",
+    "accent": "Open source and YouTube.",
+    "npm": "Published on npm",
+    "youtube": "YouTube",
+    "channel": "SaaS with Mutasim",
+    "channelDescription": "Building, shipping and scaling SaaS products — from the codebase to the cloud."
+  },
+  "ContactCta": {
+    "title": "Let's build something great together.",
+    "body": "Hiring for a senior engineer, or building a product that needs one? I'd love to hear about it.",
+    "start": "Start a conversation"
+  },
+  "ProjectCard": {
+    "stack": "Tech stack: {stack}"
+  },
+  "AboutPage": {
+    "metaTitle": "About",
+    "metaDescription": "Background, experience, education and certifications of Mutasim Al-Mualimi, Senior Full-Stack Software Engineer and AWS Certified Solutions Architect based in Riyadh.",
+    "jsonLdName": "About Mutasim Al-Mualimi",
+    "title": "I turn ambitious ideas into dependable software.",
+    "viewResume": "View résumé",
+    "portraitAlt": "{name} in a green suit, arms crossed, in front of a bookshelf",
+    "bio1": "I'm a <strong>{role}</strong> and <strong>{credential}</strong> with more than four years of experience building B2B SaaS platforms with React, Next.js, Node.js and Express.",
+    "bio2": "I started freelancing in 2022, then spent three years at WaslAfaq, growing from junior developer to senior engineer. There I led a team of five, moved our systems to serverless — cutting operating costs by 45% — and introduced the CI/CD, Agile and code-review practices that helped the team ship faster.",
+    "bio3": "Alongside that I founded <strong>MaskAPI</strong>, a platform for building and launching APIs in minutes. Most recently at <strong>Lumofy</strong>, I built AI-powered performance and skill-management features used by organizations to grow their people.",
+    "bio4": "I care about clean architecture, performance you can measure, and leaving codebases better than I found them — and about helping the engineers around me grow.",
+    "degree": "Degree",
+    "degreeValue": "B.Sc. Computer Science",
+    "certified": "Certified",
+    "certifiedValue": "AWS Solutions Architect",
+    "languages": "Languages",
+    "languagesValue": "English, Arabic",
+    "basedIn": "Based in",
+    "workedTitle": "Where I've worked.",
+    "education": "Education",
+    "teamAlt": "Mutasim with the WaslAfaq team celebrating the new year in the office",
+    "teamCaption": "With the WaslAfaq team, 2023."
+  },
+  "ProjectsPage": {
+    "metaTitle": "Projects",
+    "metaDescription": "SaaS products, AI applications and open-source packages built by Mutasim Al-Mualimi — including MaskAPI, Lumofy, CareIO and AI Recruiter.",
+    "title": "Things I've designed, built and shipped.",
+    "description": "Products I founded, platforms I worked on with a team, and the open-source packages I maintain.",
+    "listLabel": "Projects",
+    "moreTitle": "Featured on GitHub",
+    "moreDescription": "The repositories I've pinned on my profile."
+  },
+  "ProjectPage": {
+    "home": "Home",
+    "projects": "Projects",
+    "allProjects": "All projects",
+    "role": "Role",
+    "year": "Year",
+    "category": "Category",
+    "stack": "Stack",
+    "overview": "Overview",
+    "fullStack": "Full stack",
+    "highlights": "Highlights",
+    "nextProject": "Next project"
+  },
+  "TestimonialsPage": {
+    "metaTitle": "Testimonials",
+    "metaDescription": "{count} LinkedIn recommendations for {name} from managers, product leaders and teammates.",
+    "jsonLdName": "Testimonials for {name}",
+    "title": "Kind words from the people I've built with.",
+    "description": "Every quote below is copied word for word from LinkedIn, written by managers, product leaders and engineers I've shipped with.",
+    "listLabel": "Testimonials",
+    "checkSource": "Want to check the source?",
+    "viewOnLinkedIn": "View on LinkedIn"
+  },
+  "ContactPage": {
+    "metaTitle": "Contact",
+    "metaDescription": "Get in touch with Mutasim Al-Mualimi about senior engineering roles, contracts or collaborations.",
+    "title": "Let's talk about your next product.",
+    "description": "Tell me what you're building, the role you're hiring for, or where you're stuck. I usually reply within one or two working days.",
+    "openToWorkDetail": "Senior full-stack or frontend roles, remote or on-site, and selected freelance projects.",
+    "notLooking": "Not looking for new roles right now",
+    "notLookingDetail": "I'm always happy to connect with other engineers and hear about interesting products.",
+    "basedIn": "Based in {location}",
+    "whatsapp": "Message me on WhatsApp",
+    "faqLabel": "FAQ",
+    "faqTitle": "Frequently asked questions."
+  },
+  "NotFound": {
+    "label": "Error 404",
+    "title": "Page not found.",
+    "description": "The page you're looking for doesn't exist or has moved.",
+    "backHome": "Back home"
+  }
+}

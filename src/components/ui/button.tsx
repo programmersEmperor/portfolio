@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { tv, type VariantProps } from "tailwind-variants";
+import { Link } from "@/i18n/navigation";
 import { isExternal } from "@/lib/utils";
 
 export const buttonStyles = tv({
@@ -13,7 +13,7 @@ export const buttonStyles = tv({
     },
     size: {
       sm: "h-8 px-3",
-      md: "h-10 px-4 has-[>svg:last-child]:pr-3.5",
+      md: "h-10 px-4 has-[>svg:last-child]:pe-3.5",
     },
   },
   defaultVariants: { variant: "primary", size: "md" },

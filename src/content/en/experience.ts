@@ -1,4 +1,4 @@
-import type { Certification, Education, Experience } from "./types";
+import type { Certification, Education, Experience } from "../types";
 
 export const experience: readonly Experience[] = [
   {

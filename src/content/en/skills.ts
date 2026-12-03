@@ -1,4 +1,4 @@
-import type { Capability, SkillGroup } from "./types";
+import type { Capability, SkillGroup } from "../types";
 
 export const capabilities: readonly Capability[] = [
   {
@@ -53,18 +53,3 @@ export const skillGroups: readonly SkillGroup[] = [
     skills: ["Clean Architecture", "SOLID", "Design patterns", "Agile / Scrum", "GitFlow", "Mentoring"],
   },
 ];
-
-export const marqueeTech = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "AWS",
-  "PostgreSQL",
-  "Tailwind CSS",
-  "Docker",
-  "LangChain",
-  "Stripe",
-  "Prisma",
-  "GitHub Actions",
-] as const;

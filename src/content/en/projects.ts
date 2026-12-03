@@ -1,4 +1,4 @@
-import type { Project, SideProject } from "./types";
+import type { Project, SideProject } from "../types";
 
 export const projects: readonly Project[] = [
   {
@@ -7,7 +7,7 @@ export const projects: readonly Project[] = [
     summary:
       "An AI-powered platform that lets developers build, test and launch production-ready APIs from any data source — without backend setup.",
     category: "SaaS",
-    role: "Co-founder · Engineering lead",
+    role: "Founder · Engineering lead",
     year: "2025",
     accent: "#c9a227",
     featured: true,
@@ -18,7 +18,7 @@ export const projects: readonly Project[] = [
     },
     overview: [
       "Traditional API development means picking frameworks, writing boilerplate, configuring servers and managing deployments before shipping a single endpoint. MaskAPI removes that work: developers connect mock data, databases or third-party services and get a live API in minutes.",
-      "I co-founded MaskAPI and led a team of five engineers to design and build the platform, working across product, frontend, backend and the serverless infrastructure that runs it.",
+      "I founded MaskAPI and led a team of five engineers to design and build the platform, working across product, frontend, backend and the serverless infrastructure that runs it.",
     ],
     highlights: [
       {
@@ -302,33 +302,42 @@ export const projects: readonly Project[] = [
   },
 ];
 
+/** The repositories pinned on the GitHub profile, in the same order. */
 export const sideProjects: readonly SideProject[] = [
   {
-    name: "ShopyShopy",
-    description: "Multi-vendor e-commerce SaaS built on a microservices architecture in an Nx monorepo.",
-    href: "https://github.com/programmersEmperor/ShopyShpoy",
-    stack: ["Node.js", "Microservices", "Nx"],
+    name: "use-paginated-list-query",
+    description: "A React hook for paginated data, with filters, automatic refetching and built-in loading states.",
+    href: "https://github.com/programmersEmperor/use-paginated-list-query",
+    stack: ["React", "TypeScript"],
   },
   {
-    name: "WhatsApp AI Agent",
-    description: "An AI agent that answers customer-service conversations on WhatsApp.",
-    href: "https://github.com/programmersEmperor/WhatsApp-AI-Agent",
-    stack: ["JavaScript", "LLM"],
+    name: "Mask-API",
+    description: "An AI-powered platform for creating production-ready serverless APIs from any data source, without backend setup.",
+    href: "https://github.com/Mask-API/Mask-API",
+    stack: ["AI", "Serverless"],
   },
   {
-    name: "Texas Hold'em Online",
-    description: "Real-time multiplayer poker with a Node.js server and a React client.",
-    href: "https://github.com/programmersEmperor/texas-holdem-online",
-    stack: ["React", "Node.js", "Real-time"],
+    name: "Learning-SaaS",
+    description: "A language-learning SaaS built from the ground up, with interactive, gamified lessons.",
+    href: "https://github.com/programmersEmperor/Learning-SaaS",
+    stack: ["Next.js", "TypeScript"],
   },
   {
-    name: "type-utils",
-    description: "TypeScript-only utility types for writing types faster.",
-    href: "https://github.com/programmersEmperor/type-utils",
-    stack: ["TypeScript"],
+    name: "AI-Recruiter",
+    description: "An AI voice agent that creates job interviews and conducts them by voice.",
+    href: "https://github.com/programmersEmperor/AI-Recruiter",
+    stack: ["Next.js", "TypeScript"],
+  },
+  {
+    name: "CareIO-LLM-AI-Agent",
+    description: "A medical AI agent that suggests diagnoses by chatting with patients, exposed through an API endpoint.",
+    href: "https://github.com/programmersEmperor/CareIO-LLM-AI-Agent",
+    stack: ["Python", "LLM"],
+  },
+  {
+    name: "guard-condition",
+    description: "Declarative conditional rendering for React: replaces nested ternaries with Match, Match.When and Match.Default.",
+    href: "https://github.com/programmersEmperor/guard-condition",
+    stack: ["React", "TypeScript"],
   },
 ];
-
-export const featuredProjects = projects.filter((project) => project.featured);
-
-export const getProject = (slug: string) => projects.find((project) => project.slug === slug);

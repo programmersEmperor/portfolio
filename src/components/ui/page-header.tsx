@@ -14,10 +14,12 @@ export const PageHeader = ({ path, title, description, children }: PageHeaderPro
     <div aria-hidden="true" className="bg-dots mask-fade-radial absolute inset-0 -z-10" />
     <div
       aria-hidden="true"
-      className="absolute -top-40 left-1/4 -z-10 h-80 w-2/3 rounded-full bg-glow blur-3xl"
+      className="absolute -top-40 start-1/4 -z-10 h-80 w-2/3 rounded-full bg-glow blur-3xl"
     />
     <div className="gutter pt-16 pb-14 md:pt-24 md:pb-20">
-      <Label className="stagger text-accent">{path}</Label>
+      <Label className="stagger text-accent">
+        <bdi dir="ltr">{path}</bdi>
+      </Label>
       <h1
         className="rise text-gradient mt-5 max-w-4xl pb-1 text-4xl leading-[1.06] font-medium tracking-tight md:text-6xl"
         style={{ "--i": 1 } as CSSProperties}

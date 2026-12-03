@@ -1,9 +1,10 @@
-import { relationshipLabels } from "@/content/testimonials";
+import { useTranslations } from "next-intl";
 import type { RelationshipType, Testimonial } from "@/content/types";
 import { SocialIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 export const RelationshipBadge = ({ type, className }: { type: RelationshipType; className?: string }) => {
+  const t = useTranslations("Testimonials.relationship");
   const emphasized = type === "manager" || type === "senior";
 
   return (
@@ -15,12 +16,12 @@ export const RelationshipBadge = ({ type, className }: { type: RelationshipType;
       )}
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-      {relationshipLabels[type]}
+      {t(type)}
     </span>
   );
 };
 
-/** Renders the verbatim quote, softly marking the highlighted excerpt. */
+/** Renders the quote, softly marking the highlighted excerpt. */
 export const HighlightedQuote = ({ quote, highlight }: Pick<Testimonial, "quote" | "highlight">) => {
   const start = quote.indexOf(highlight);
   if (start === -1) return <>{quote}</>;
@@ -34,15 +35,19 @@ export const HighlightedQuote = ({ quote, highlight }: Pick<Testimonial, "quote"
   );
 };
 
-export const LinkedInProfileLink = ({ testimonial }: { testimonial: Testimonial }) =>
-  testimonial.profileUrl ? (
+export const LinkedInProfileLink = ({ testimonial }: { testimonial: Testimonial }) => {
+  const t = useTranslations("Testimonials");
+  if (!testimonial.profileUrl) return null;
+
+  return (
     <a
       href={testimonial.profileUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${testimonial.name} on LinkedIn`}
+      aria-label={t("onLinkedIn", { name: testimonial.name })}
       className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-subtle transition-colors hover:bg-surface-muted hover:text-foreground"
     >
       <SocialIcon platform="linkedin" className="size-4" />
     </a>
-  ) : null;
+  );
+};

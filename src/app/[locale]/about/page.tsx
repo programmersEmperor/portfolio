@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Image from "next/image";
+import { FileText, GraduationCap } from "lucide-react";
+import type { Locale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/metadata";
 import { profilePage } from "@/lib/structured-data";
 import { JsonLd } from "@/components/json-ld";
-import Image from "next/image";
-import { FileText, GraduationCap } from "lucide-react";
-import { education } from "@/content/experience";
+import { getContent } from "@/content";
 import { site } from "@/content/site";
 import { ExperienceTimeline } from "@/components/sections/experience-timeline";
 import { Expertise } from "@/components/sections/expertise";
@@ -13,41 +17,50 @@ import { ContactCta } from "@/components/sections/contact-cta";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Label, Section, SectionHeading } from "@/components/ui/section";
-import portrait from "../../../public/images/portrait-green-suit.jpg";
-import team from "../../../public/images/team-waslafaq-2023.jpg";
+import portrait from "../../../../public/images/portrait-green-suit.jpg";
+import team from "../../../../public/images/team-waslafaq-2023.jpg";
 
-export const metadata = pageMetadata({
-  title: "About",
-  description:
-    "Background, experience, education and certifications of Mutasim Al-Mualimi, Senior Full-Stack Software Engineer and AWS Certified Solutions Architect based in Riyadh.",
-  path: "/about",
-});
+type Props = { params: Promise<{ locale: Locale }> };
 
-export default function AboutPage() {
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "AboutPage" });
+  return pageMetadata({ locale, title: t("metaTitle"), description: t("metaDescription"), path: "/about" });
+};
+
+const strong = (chunks: ReactNode) => <strong className="font-medium text-foreground">{chunks}</strong>;
+
+export default async function AboutPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("AboutPage");
+  const tSite = await getTranslations("Site");
+  const { education } = getContent(locale);
+
   const facts = [
-    { label: "Degree", value: "B.Sc. Computer Science" },
-    { label: "Certified", value: "AWS Solutions Architect" },
-    { label: "Languages", value: "English, Arabic" },
-    { label: "Based in", value: `${site.location.city}, ${site.location.country}` },
+    { label: t("degree"), value: t("degreeValue") },
+    { label: t("certified"), value: t("certifiedValue") },
+    { label: t("languages"), value: t("languagesValue") },
+    { label: t("basedIn"), value: tSite("location") },
   ];
 
   return (
     <>
-      <JsonLd data={profilePage("/about", "About Mutasim Al-Mualimi")} />
-      <PageHeader path="/about" title="I turn ambitious ideas into dependable software.">
+      <JsonLd data={profilePage(locale, "/about", t("jsonLdName"))} />
+      <PageHeader path="/about" title={t("title")}>
         {site.resume ? (
           <ButtonLink href={site.resume}>
-            <FileText /> View résumé
+            <FileText /> {t("viewResume")}
           </ButtonLink>
         ) : null}
       </PageHeader>
 
       <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,26rem)_1fr]">
-        <div className="gutter py-10 lg:border-r lg:border-border lg:py-16">
+        <div className="gutter py-10 lg:border-e lg:border-border lg:py-16">
           <div className="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-xl lg:sticky lg:top-24 lg:max-w-none">
             <Image
               src={portrait}
-              alt={`${site.name} in a green suit, arms crossed, in front of a bookshelf`}
+              alt={t("portraitAlt", { name: tSite("name") })}
               priority
               placeholder="blur"
               sizes="(min-width: 1024px) 416px, (min-width: 424px) 384px, calc(100vw - 40px)"
@@ -57,27 +70,10 @@ export default function AboutPage() {
         </div>
 
         <div className="gutter space-y-5 py-10 text-lg leading-relaxed text-muted lg:py-16">
-          <p>
-            I&apos;m a <strong className="font-medium text-foreground">{site.role}</strong> and{" "}
-            <strong className="font-medium text-foreground">{site.credential}</strong> with more than four
-            years of experience building B2B SaaS platforms with React, Next.js, Node.js and Express.
-          </p>
-          <p>
-            I started freelancing in 2022, then spent three years at WaslAfaq, growing from junior developer to
-            senior engineer. There I led a team of five, moved our systems to serverless — cutting operating
-            costs by 45% — and introduced the CI/CD, Agile and code-review practices that helped the team ship
-            faster.
-          </p>
-          <p>
-            Alongside that I co-founded <strong className="font-medium text-foreground">MaskAPI</strong>, a
-            platform for building and launching APIs in minutes. Most recently at{" "}
-            <strong className="font-medium text-foreground">Lumofy</strong>, I built AI-powered performance and
-            skill-management features used by organizations to grow their people.
-          </p>
-          <p>
-            I care about clean architecture, performance you can measure, and leaving codebases better than I
-            found them — and about helping the engineers around me grow.
-          </p>
+          <p>{t.rich("bio1", { strong, role: tSite("role"), credential: tSite("credential") })}</p>
+          <p>{t("bio2")}</p>
+          <p>{t.rich("bio3", { strong })}</p>
+          <p>{t("bio4")}</p>
 
           <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border text-base sm:grid-cols-2">
             {facts.map((fact) => (
@@ -93,7 +89,7 @@ export default function AboutPage() {
       </section>
 
       <Section>
-        <SectionHeading title="Where I've worked." />
+        <SectionHeading title={t("workedTitle")} />
         <ExperienceTimeline className="border-t border-border" />
       </Section>
 
@@ -106,7 +102,7 @@ export default function AboutPage() {
       <Section>
         <div className="grid grid-cols-1 gap-px bg-border lg:grid-cols-2">
           <div className="gutter bg-background py-10 md:py-12">
-            <Label>Education</Label>
+            <Label>{t("education")}</Label>
             <ul className="mt-6 space-y-5">
               {education.map((item) => (
                 <li key={item.institution} className="flex items-start gap-4">
@@ -128,7 +124,7 @@ export default function AboutPage() {
             <div className="relative aspect-[16/10]">
               <Image
                 src={team}
-                alt="Mutasim with the WaslAfaq team celebrating the new year in the office"
+                alt={t("teamAlt")}
                 placeholder="blur"
                 fill
                 sizes="(min-width: 1024px) 620px, 100vw"
@@ -136,7 +132,7 @@ export default function AboutPage() {
               />
             </div>
             <figcaption className="gutter border-t border-border py-3 font-mono text-xs text-subtle">
-              With the WaslAfaq team, 2023.
+              {t("teamCaption")}
             </figcaption>
           </figure>
         </div>

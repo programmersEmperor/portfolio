@@ -1,9 +1,11 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 
 export const ThemeToggle = () => {
+  const t = useTranslations("Header");
   const { resolvedTheme, setTheme } = useTheme();
 
   const toggle = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -12,7 +14,7 @@ export const ThemeToggle = () => {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle color theme"
+      aria-label={t("toggleTheme")}
       className="relative inline-flex size-9 items-center justify-center rounded-lg text-muted transition-[background-color,color,transform] duration-150 hover:bg-surface-muted hover:text-foreground active:scale-[0.96]"
     >
       {/* Both icons render on the server; CSS picks one, so there is no hydration flash. */}

@@ -1,0 +1,211 @@
+{
+  "Site": {
+    "name": "معتصم المعلمي",
+    "shortName": "معتصم",
+    "firstName": "معتصم",
+    "lastName": "المعلمي",
+    "role": "مهندس برمجيات محترف",
+    "credential": "مهندس حلول معتمد من AWS",
+    "description": "مهندس برمجيات محترف ومهندس حلول معتمد من AWS. أبني منتجات SaaS قابلة للتوسع ومدعومة بالذكاء الاصطناعي باستخدام React وNext.js وNode.js وAWS.",
+    "availability": "متاح لفرص جديدة",
+    "location": "الرياض، المملكة العربية السعودية"
+  },
+  "Navigation": {
+    "home": "الرئيسية",
+    "about": "نبذة عني",
+    "projects": "المشاريع",
+    "testimonials": "التوصيات",
+    "contact": "تواصل"
+  },
+  "Socials": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "youtube": "YouTube",
+    "email": "البريد الإلكتروني",
+    "whatsapp": "واتساب",
+    "phone": "الهاتف"
+  },
+  "ProjectCategories": {
+    "SaaS": "SaaS",
+    "Product": "منتج",
+    "Open source": "مفتوح المصدر",
+    "AI": "ذكاء اصطناعي"
+  },
+  "Header": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "mainNav": "التنقل الرئيسي",
+    "mobileNav": "قائمة الجوال",
+    "resume": "السيرة الذاتية",
+    "viewResume": "عرض السيرة الذاتية",
+    "getInTouch": "تواصل معي",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "toggleTheme": "تغيير المظهر"
+  },
+  "LocaleSwitcher": {
+    "label": "تغيير اللغة",
+    "locale": "{locale, select, en {English} ar {العربية} other {غير معروفة}}"
+  },
+  "Logo": {
+    "home": "{name} — الرئيسية"
+  },
+  "Footer": {
+    "nav": "تذييل الموقع",
+    "pages": "الصفحات",
+    "elsewhere": "تجدني أيضًا على",
+    "copyright": "© {year} {name}"
+  },
+  "Hero": {
+    "headline": "أبني منتجات SaaS قابلة للتوسع <nowrap>ومدعومة بالذكاء الاصطناعي</nowrap>.",
+    "intro": "مهندس برمجيات محترف، بخبرة تزيد على 4 سنوات في بناء المنتجات وإطلاقها باستخدام React وNext.js وNode.js. قدت فريقًا من خمسة مهندسين، وأسست MaskAPI، وأصمم أنظمة سحابية آمنة وعالية التوافر وبتكلفة مدروسة.",
+    "viewWork": "تصفّح أعمالي",
+    "resume": "السيرة الذاتية",
+    "aboutMe": "نبذة عني",
+    "portraitAlt": "صورة شخصية لـ {name}",
+    "basedIn": "مقر الإقامة",
+    "latest": "آخر وظيفة",
+    "led": "قدت",
+    "ledValue": "فريقًا من خمسة مهندسين · WaslAfaq",
+    "coFounded": "أسست",
+    "certified": "الشهادة المهنية",
+    "measuredImpact": "نتائج ملموسة",
+    "toolkit": "أدواتي اليومية"
+  },
+  "FeaturedProjects": {
+    "title": "منتجات بنيتها من الفكرة حتى الإطلاق.",
+    "accent": "تأسيس، وذكاء اصطناعي، وعمل جماعي.",
+    "allProjects": "كل المشاريع"
+  },
+  "Expertise": {
+    "title": "من تصميم الواجهة حتى الإطلاق.",
+    "accent": "سرعة وموثوقية وكود يسهل تطويره."
+  },
+  "AboutPreview": {
+    "label": "الخبرة",
+    "title": "مهندس، وقائد فريق، ومؤسس.",
+    "body": "بدأت العمل الحر عام 2022، ثم تدرجت في WaslAfaq من Junior Developer إلى Senior Software Engineer، وقدت فريقًا من خمسة مهندسين، وأسست MaskAPI، وعملت مؤخرًا في Lumofy على بناء ميزات لإدارة المواهب مدعومة بالذكاء الاصطناعي.",
+    "more": "المزيد عني"
+  },
+  "ExperienceTimeline": {
+    "promotions": "{count, plural, zero {بلا ترقيات} one {ترقية واحدة} two {ترقيتان} few {# ترقيات} many {# ترقية} other {# ترقية}}"
+  },
+  "TestimonialsPreview": {
+    "title": "ثقة أعتز بها ممن عملت معهم.",
+    "accent": "على لسانهم.",
+    "readAll": "اقرأ جميع التوصيات ({count})"
+  },
+  "Testimonials": {
+    "relationship": {
+      "manager": "مديري المباشر",
+      "senior": "مسؤول أعلى",
+      "peer": "زميل فريق",
+      "partner": "شريك عمل"
+    },
+    "count": {
+      "manager": "{count, plural, zero {لا مديرين} one {مدير واحد} two {مديران} few {# مديرين} many {# مديرًا} other {# مدير}}",
+      "senior": "{count, plural, zero {لا مسؤولين} one {مسؤول واحد} two {مسؤولان} few {# مسؤولين} many {# مسؤولًا} other {# مسؤول}}",
+      "peer": "{count, plural, zero {لا زملاء} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}",
+      "partner": "{count, plural, zero {لا شركاء} one {شريك واحد} two {شريكان} few {# شركاء} many {# شريكًا} other {# شريك}}"
+    },
+    "summary": "{count, plural, one {توصية واحدة} two {توصيتان} few {# توصيات} other {# توصية}} على LinkedIn",
+    "pullQuote": "«{quote}»",
+    "readFull": "اقرأ التوصية كاملة",
+    "onLinkedIn": "{name} على LinkedIn"
+  },
+  "Certifications": {
+    "active": "سارية",
+    "issuedBy": "صادرة عن {issuer}",
+    "domains": "مجالات الاختبار",
+    "verify": "تحقق عبر Credly"
+  },
+  "BeyondWork": {
+    "title": "أشارك ما أتعلمه.",
+    "accent": "مشاريع مفتوحة المصدر وقناة على YouTube.",
+    "npm": "منشورة على npm",
+    "youtube": "YouTube",
+    "channel": "SaaS with Mutasim",
+    "channelDescription": "بناء منتجات SaaS وإطلاقها وتوسيعها، من الكود إلى السحابة."
+  },
+  "ContactCta": {
+    "title": "لنصنع معًا شيئًا مميزًا.",
+    "body": "هل تبحث عن مهندس محترف لفريقك، أو تعمل على منتج يحتاج إلى خبرته؟ يسعدني أن أسمع منك.",
+    "start": "تواصل معي"
+  },
+  "ProjectCard": {
+    "stack": "التقنيات المستخدمة: {stack}"
+  },
+  "AboutPage": {
+    "metaTitle": "نبذة عني",
+    "metaDescription": "المسيرة المهنية والخبرات والتعليم والشهادات لمعتصم المعلمي، مهندس برمجيات محترف ومهندس حلول معتمد من AWS، مقيم في الرياض.",
+    "jsonLdName": "نبذة عن معتصم المعلمي",
+    "title": "أحوّل الأفكار الطموحة إلى برمجيات يمكن الاعتماد عليها.",
+    "viewResume": "عرض السيرة الذاتية",
+    "portraitAlt": "{name} ببدلة خضراء، عاقدًا ذراعيه أمام مكتبة",
+    "bio1": "أنا <strong>{role}</strong> و<strong>{credential}</strong>، لديّ خبرة تزيد على أربع سنوات في بناء منصات SaaS للشركات باستخدام React وNext.js وNode.js وExpress.",
+    "bio2": "بدأت العمل الحر عام 2022، ثم أمضيت ثلاث سنوات في WaslAfaq تدرجت خلالها من Junior Developer إلى Senior Software Engineer. قدت هناك فريقًا من خمسة مهندسين، ونقلت أنظمتنا إلى بنية Serverless فانخفضت تكاليف التشغيل بنسبة 45%، وأدخلت ممارسات CI/CD وAgile ومراجعة الكود التي ساعدت الفريق على إنجاز العمل بسرعة أكبر.",
+    "bio3": "وإلى جانب ذلك أسست <strong>MaskAPI</strong>، وهي منصة لبناء واجهات API وإطلاقها خلال دقائق. وعملت مؤخرًا في <strong>Lumofy</strong> على بناء ميزات لإدارة الأداء والمهارات مدعومة بالذكاء الاصطناعي، تستخدمها المؤسسات لتطوير موظفيها.",
+    "bio4": "أهتم بالبنية البرمجية النظيفة، وبالأداء الذي يمكن قياسه، وبأن أترك الكود أفضل مما وجدته، وبمساعدة زملائي المهندسين على التطور.",
+    "degree": "المؤهل العلمي",
+    "degreeValue": "بكالوريوس علوم الحاسوب",
+    "certified": "الشهادة المهنية",
+    "certifiedValue": "AWS Solutions Architect",
+    "languages": "اللغات",
+    "languagesValue": "العربية، الإنجليزية",
+    "basedIn": "مقر الإقامة",
+    "workedTitle": "أماكن عملت فيها.",
+    "education": "التعليم",
+    "teamAlt": "معتصم مع فريق WaslAfaq يحتفلون برأس السنة في المكتب",
+    "teamCaption": "مع فريق WaslAfaq، 2023."
+  },
+  "ProjectsPage": {
+    "metaTitle": "المشاريع",
+    "metaDescription": "منتجات SaaS وتطبيقات ذكاء اصطناعي وحزم مفتوحة المصدر من بناء معتصم المعلمي — منها MaskAPI وLumofy وCareIO وAI Recruiter.",
+    "title": "أعمال صمّمتها وبنيتها وأطلقتها.",
+    "description": "منتجات أسستها، ومنصات عملت عليها ضمن فِرق، وحزم مفتوحة المصدر أتولى صيانتها.",
+    "listLabel": "المشاريع",
+    "moreTitle": "أبرز مشاريعي على GitHub",
+    "moreDescription": "المستودعات التي اخترت إبرازها في حسابي."
+  },
+  "ProjectPage": {
+    "home": "الرئيسية",
+    "projects": "المشاريع",
+    "allProjects": "كل المشاريع",
+    "role": "دوري",
+    "year": "السنة",
+    "category": "الفئة",
+    "stack": "التقنيات",
+    "overview": "نظرة عامة",
+    "fullStack": "جميع التقنيات",
+    "highlights": "أبرز المزايا",
+    "nextProject": "المشروع التالي"
+  },
+  "TestimonialsPage": {
+    "metaTitle": "التوصيات",
+    "metaDescription": "{count, plural, one {توصية واحدة} two {توصيتان} few {# توصيات} other {# توصية}} على LinkedIn لـ{name} من مدراء وقادة منتجات وزملاء فريق.",
+    "jsonLdName": "توصيات {name}",
+    "title": "كلمات طيبة ممن عملت معهم.",
+    "description": "توصيات كتبها على LinkedIn مديرون وقادة منتجات ومهندسون عملت معهم، وهي هنا مترجمة من أصلها الإنجليزي.",
+    "listLabel": "التوصيات",
+    "checkSource": "تريد التحقق من المصدر؟",
+    "viewOnLinkedIn": "عرض على LinkedIn"
+  },
+  "ContactPage": {
+    "metaTitle": "تواصل",
+    "metaDescription": "تواصل مع معتصم المعلمي بخصوص الوظائف الهندسية المتقدمة أو العقود أو فرص التعاون.",
+    "title": "لنتحدث عن منتجك القادم.",
+    "description": "حدّثني عمّا تبنيه، أو عن الوظيفة التي تبحث لها عن مرشح، أو عن العقبة التي تواجهك. أردّ عادةً خلال يوم أو يومَي عمل.",
+    "openToWorkDetail": "وظائف Full-Stack أو Frontend بمستوى متقدم، عن بُعد أو من مقر العمل، ومشاريع مختارة بنظام العمل الحر.",
+    "notLooking": "لا أبحث عن وظيفة جديدة حاليًا",
+    "notLookingDetail": "يسعدني دائمًا التواصل مع مهندسين آخرين والاطلاع على منتجات مثيرة للاهتمام.",
+    "basedIn": "مقيم في {location}",
+    "whatsapp": "راسلني على واتساب",
+    "faqLabel": "أسئلة شائعة",
+    "faqTitle": "الأسئلة الشائعة."
+  },
+  "NotFound": {
+    "label": "خطأ 404",
+    "title": "الصفحة غير موجودة.",
+    "description": "الصفحة التي تبحث عنها غير موجودة أو نُقلت إلى مكان آخر.",
+    "backHome": "العودة إلى الرئيسية"
+  }
+}
