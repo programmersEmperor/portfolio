@@ -23,7 +23,7 @@ export const capabilities: readonly Capability[] = [
     icon: "sparkles",
     title: "ميزات الذكاء الاصطناعي",
     description:
-      "ميزات منتجات مدعومة بنماذج LLM: وكلاء ذكيون ومساعدون صوتيون وسير عمل ذكية باستخدام LangChain.",
+      "ميزات مدعومة بالنماذج اللغوية الكبيرة باستخدام Python وTypeScript: وكلاء ذكيون ومساعدون صوتيون وسير عمل مبنية على LangChain، وتشغيل النماذج محليًا عبر Ollama، وضبطها الدقيق باستخدام Unsloth.",
   },
 ];
 
@@ -42,7 +42,7 @@ export const skillGroups: readonly SkillGroup[] = [
   },
   {
     title: "الذكاء الاصطناعي",
-    skills: ["LangChain", "Ollama", "هندسة الأوامر", "المساعدات الصوتية الذكية"],
+    skills: ["Python", "LangChain", "هندسة الأوامر", "Ollama", "Unsloth", "الضبط الدقيق للنماذج اللغوية", "المساعدات الصوتية الذكية"],
   },
   {
     title: "الجودة والاختبار",

@@ -96,6 +96,7 @@ export const recommendationsUrl = "https://www.linkedin.com/in/mutasim-al-mualim
 
 export const marqueeTech = [
   "TypeScript",
+  "Python",
   "React",
   "Next.js",
   "Node.js",
@@ -104,6 +105,7 @@ export const marqueeTech = [
   "Tailwind CSS",
   "Docker",
   "LangChain",
+  "Ollama",
   "Stripe",
   "Prisma",
   "GitHub Actions",

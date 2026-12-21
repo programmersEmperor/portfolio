@@ -23,7 +23,7 @@ export const capabilities: readonly Capability[] = [
     icon: "sparkles",
     title: "AI features",
     description:
-      "LLM-powered product features — agents, voice assistants and intelligent workflows with LangChain.",
+      "LLM-powered features in Python and TypeScript — agents, voice assistants and LangChain workflows, local models on Ollama and fine-tuning with Unsloth.",
   },
 ];
 
@@ -42,7 +42,7 @@ export const skillGroups: readonly SkillGroup[] = [
   },
   {
     title: "AI",
-    skills: ["LangChain", "Ollama", "Prompt engineering", "Voice agents"],
+    skills: ["Python", "LangChain", "Prompt engineering", "Ollama", "Unsloth", "LLM fine-tuning", "Voice agents"],
   },
   {
     title: "Quality",
