@@ -3,7 +3,7 @@ import type { Capability, SkillGroup } from "../types";
 export const capabilities: readonly Capability[] = [
   {
     icon: "layout",
-    title: "واجهات المنتجات",
+    title: "واجهات المنصات",
     description:
       "واجهات React وNext.js سريعة وسهلة الوصول، بأنماط قابلة لإعادة الاستخدام تحافظ على اتساق المشاريع الكبيرة.",
   },

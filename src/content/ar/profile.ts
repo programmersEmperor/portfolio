@@ -4,7 +4,7 @@ export const stats: readonly Stat[] = [
   {
     value: "5+",
     label: "سنوات من الخبرة العملية",
-    detail: "أطوّر منتجات بـ React وNext.js وNode.js منذ 2022.",
+    detail: "أطوّر منصات بـ React وNext.js وNode.js منذ 2022.",
   },
   {
     value: "45%",
