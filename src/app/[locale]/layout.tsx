@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
@@ -16,17 +16,15 @@ import "./globals.css";
 
 /*
  * Fonts are self-hosted by next/font (preloaded, no third-party requests) and size-adjusted against
- * their fallbacks, so `swap` never causes layout shift. Geist has no Arabic glyphs, so the Arabic
- * font is only applied to the `ar` locale and sits after Geist in the `--font-sans` stack.
+ * their fallbacks, so `swap` never causes layout shift. IBM Plex Sans Arabic covers both Arabic and
+ * Latin, so one family serves every locale.
  */
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["400", "500", "600"],
   variable: "--font-plex-arabic",
   display: "swap",
-  preload: false,
 });
 
 type Props = Readonly<{
@@ -92,7 +90,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${locale === "ar" ? plexArabic.variable : ""}`}
+      className={`${plexArabic.variable} ${geistMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={await siteGraph(locale)} />
