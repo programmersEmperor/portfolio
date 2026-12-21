@@ -2,7 +2,7 @@ import type { ImpactBar, Stat } from "../types";
 
 export const stats: readonly Stat[] = [
   {
-    value: "4+",
+    value: "5+",
     label: "سنوات من الخبرة العملية",
     detail: "أطوّر منتجات بـ React وNext.js وNode.js منذ 2022.",
   },
